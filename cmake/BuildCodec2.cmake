@@ -62,7 +62,7 @@ endif()
 
 # Build the legacy modem library against that separate vocoder.
 ExternalProject_Add(build_codec2
-   SOURCE_DIR "${HORIZON_THIRD_PARTY_DIR}/codec2-1.2.0"
+   URL "${HORIZON_THIRD_PARTY_DIR}/codec2-1.2.0"
    BINARY_DIR horizon_codec2_build
    CMAKE_ARGS ${CODEC2_CMAKE_ARGS} -DLPCNET_BUILD_DIR=${HORIZON_LPCNET_DIR}
    DEPENDS build_horizon_lpcnet

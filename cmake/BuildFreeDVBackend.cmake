@@ -3,7 +3,8 @@ include(FetchContent)
 FetchContent_Declare(
     freedv_backend
     GIT_REPOSITORY https://github.com/freedv/freedv-backend
-    GIT_TAG v2.0-dev
+    GIT_TAG 833a74f5293e33f23fdda1850a131de10950402a
+    PATCH_COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_LIST_DIR}/PinRADE.cmake
 )
 
 FetchContent_MakeAvailable(freedv_backend)
