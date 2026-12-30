@@ -1,5 +1,8 @@
 # Horizon FREEDV with the ESCHER mode
 
+> **This page builds the old Horizon 1.0.** For the current version 8.0.4 with
+> ESCHER use [horizon-8.0.4/](horizon-8.0.4/README.md).
+
 ## Cross build for Windows x64 on Ubuntu 24.04 (also WSL)
 
 ```sh
