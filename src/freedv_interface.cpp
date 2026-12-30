@@ -30,6 +30,9 @@
 
 #include "main.h"
 #include "LegacyModem.h"
+#include "EscherModem.h"
+#include <wx/filename.h>
+#include <wx/stdpaths.h>
 #include "lpcnet.h"
 #include "pipeline/RADEReceiveStep.h"
 #include "pipeline/RADETransmitStep.h"
@@ -123,6 +126,17 @@ void FreeDVInterface::start(int, bool usingReliableText, bool verbose, const cha
     modemStatsList_ = new MODEM_STATS[1];
     spectrum_stats_open(&modemStatsList_[0]);
     
+    if (strcmp(mode_, "ESCHER") == 0)
+    {
+        const wxFileName weights(
+            wxFileName(wxStandardPaths::Get().GetExecutablePath()).GetPath(), "escher.bin");
+        escher_ = std::make_unique<EscherModem>(std::string(weights.GetFullPath().mb_str()));
+        if (!escher_->ok())
+            log_error("Cannot load Escher weights: %s (ESCHER will stay silent)",
+                (const char*)weights.GetFullPath().mb_str());
+        return;
+    }
+
     const bool radeV2 = strcmp(mode_, "RADEV2") == 0;
     if (!radeV2 && strcmp(mode_, Modes[0]) != 0)
     {
@@ -167,6 +181,7 @@ void FreeDVInterface::start(int, bool usingReliableText, bool verbose, const cha
 void FreeDVInterface::stop()
 {
     legacy_.reset();
+    escher_.reset();
     spectrum_stats_close(&modemStatsList_[0]);
     delete[] modemStatsList_;
     modemStatsList_ = nullptr;
@@ -228,24 +243,28 @@ int FreeDVInterface::getSync() const
 
 int FreeDVInterface::getTxModemSampleRate() const FREEDV_NONBLOCKING
 {
+    if (escher_) return EscherModem::MODEM_RATE;
     if (legacy_) return legacy_->modemRate();
     return RADE_MODEM_SAMPLE_RATE;
 }
 
 int FreeDVInterface::getTxSpeechSampleRate() const
 {
+    if (escher_) return EscherModem::SPEECH_RATE;
     if (legacy_) return legacy_->speechRate();
     return RADE_SPEECH_SAMPLE_RATE;
 }
 
 int FreeDVInterface::getTxNumSpeechSamples() const
 {
+    if (escher_) return 480;
     if (legacy_) return legacy_->txSpeechSamples();
     return rade_n_features_in_out(rade_) * LPCNET_FRAME_SIZE / NB_TOTAL_FEATURES;
 }
 
 int FreeDVInterface::getTxNNomModemSamples() const FREEDV_NONBLOCKING
 {
+    if (escher_) return 1440;
     if (legacy_) return legacy_->txModemSamples();
     // Verified that rade_api.c from librade has no unbounded operations
     // as of 2025-10-03.
@@ -256,30 +275,35 @@ int FreeDVInterface::getTxNNomModemSamples() const FREEDV_NONBLOCKING
 
 int FreeDVInterface::getRxModemSampleRate() const
 {
+    if (escher_) return EscherModem::MODEM_RATE;
     if (legacy_) return legacy_->modemRate();
     return RADE_MODEM_SAMPLE_RATE;
 }
 
 int FreeDVInterface::getRxNumModemSamples() const
 {
+    if (escher_) return 1440;
     if (legacy_) return legacy_->rxModemSamples();
     return rade_nin_max(rade_);
 }
 
 int FreeDVInterface::getRxNumSpeechSamples() const FREEDV_NONBLOCKING
 {
+    if (escher_) return 2880;
     if (legacy_) return legacy_->rxSpeechSamples();
     return rade_n_features_in_out(rade_) * LPCNET_FRAME_SIZE / NB_TOTAL_FEATURES;
 }
 
 int FreeDVInterface::getRxSpeechSampleRate() const FREEDV_NONBLOCKING
 {
+    if (escher_) return EscherModem::SPEECH_RATE;
     if (legacy_) return legacy_->speechRate();
     return RADE_SPEECH_SAMPLE_RATE;
 }
 
 void FreeDVInterface::setReliableText(const char* callsign)
 {
+    if (escher_) escher_->setCallsign(callsign);
     if (rade_ != nullptr && radeTextPtr_ != nullptr)
     {
         log_info("generating RADE text string");
@@ -311,6 +335,11 @@ IPipelineStep* FreeDVInterface::createTransmitPipeline(
     int outputSampleRate) 
 {
     auto pipeline = new AudioPipeline(inputSampleRate, outputSampleRate);
+    if (escher_)
+    {
+        pipeline->appendPipelineStep(escher_->transmitStep());
+        return pipeline;
+    }
     if (legacy_)
     {
         pipeline->appendPipelineStep(legacy_->transmitStep());
@@ -332,6 +361,12 @@ IPipelineStep* FreeDVInterface::createReceivePipeline(
     realtime_fp<float()> const& getFreqOffsetFn,
     realtime_fp<float*()> const& getSigPwrAvgFn)
 {
+    if (escher_)
+    {
+        auto pipeline = new AudioPipeline(inputSampleRate, outputSampleRate);
+        pipeline->appendPipelineStep(escher_->receiveStep(sync_, snr_, getRxStateFn));
+        return pipeline;
+    }
     if (legacy_)
     {
         auto pipeline = new AudioPipeline(inputSampleRate, outputSampleRate);

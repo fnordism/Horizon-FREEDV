@@ -449,7 +449,8 @@ void MainFrame::onFrequencyModeChange_(IRigFrequencyController* controller, uint
         auto& rigConfig = wxGetApp().appConfiguration.rigControlConfiguration;
         const bool analog = g_analog.load(std::memory_order_relaxed);
         const bool useAnalogModes = rigConfig.hamlibUseAnalogModes;
-        const auto expectedMode = GetModeForFrequency(freq, useAnalogModes, analog);
+        const auto expectedMode = GetModeForFrequency(freq, useAnalogModes, analog,
+            wxGetApp().appConfiguration.modemMode.get() == "ESCHER");
         const bool isMatchingMode = mode == expectedMode ||
             (expectedMode == IRigFrequencyController::DIGU && mode == IRigFrequencyController::USB) ||
             (expectedMode == IRigFrequencyController::DIGL && mode == IRigFrequencyController::LSB);
@@ -1799,7 +1800,8 @@ HamlibRigController::Mode MainFrame::getCurrentMode_()
     return GetModeForFrequency(
         wxGetApp().appConfiguration.reportingConfiguration.reportingFrequency, 
         wxGetApp().appConfiguration.rigControlConfiguration.hamlibUseAnalogModes,
-        useAnalog);
+        useAnalog,
+        wxGetApp().appConfiguration.modemMode.get() == "ESCHER");
 }
 
 //-------------------------------------------------------------------------

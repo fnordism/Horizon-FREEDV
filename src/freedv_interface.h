@@ -60,6 +60,7 @@ extern "C"
 
 class IPipelineStep;
 class LegacyModem;
+class EscherModem;
 class RADETransmitStep;
 class RADEReceiveStep;
 
@@ -69,10 +70,10 @@ public:
     FreeDVInterface();
     virtual ~FreeDVInterface();
     
-    static constexpr const char* Modes[] = {"RADEV1", "RADEV2", "700D", "700E", "1600", "700C", "800XA", "2020"};
+    static constexpr const char* Modes[] = {"RADEV1", "RADEV2", "700D", "700E", "1600", "700C", "800XA", "2020", "ESCHER"};
     void start(int fifoSizeMs, bool usingReliableText, bool verbose = false, const char* mode = Modes[0]);
     void stop();
-    bool isRunning() const { return rade_ != nullptr || legacy_ != nullptr; }
+    bool isRunning() const { return rade_ != nullptr || legacy_ != nullptr || escher_ != nullptr; }
     
     const char* getCurrentModeStr() const;
     const char* getCurrentTxModeStr() const;
@@ -146,6 +147,7 @@ private:
   
     struct rade* rade_;
     std::unique_ptr<LegacyModem> legacy_;
+    std::unique_ptr<EscherModem> escher_;
     const char* mode_ = Modes[0];
     FARGANState fargan_;
     LPCNetEncState *lpcnetEncState_; 

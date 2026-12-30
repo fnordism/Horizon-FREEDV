@@ -1973,7 +1973,8 @@ void FreeDVReporterDialog::OnItemDoubleClick(wxDataViewEvent& event)
                     GetModeForFrequency(
                         frequency, 
                         wxGetApp().appConfiguration.rigControlConfiguration.hamlibUseAnalogModes, 
-                        useAnalog));
+                        useAnalog,
+                        wxGetApp().appConfiguration.modemMode.get() == "ESCHER"));
             }
         }
         DeselectItem();

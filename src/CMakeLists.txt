@@ -14,10 +14,16 @@ set(FREEDV_SOURCES
     ongui.cpp
     freedv_interface.cpp
     LegacyModem.cpp
+    EscherModem.cpp
+    ${CMAKE_SOURCE_DIR}/third_party/escher/escher.c
     ${CMAKE_BINARY_DIR}/generated/build_date.cpp
 )
 
 set_source_files_properties(LegacyModem.cpp PROPERTIES INCLUDE_DIRECTORIES "${HORIZON_CODEC2_INCLUDE_DIRS}")
+
+include_directories(${CMAKE_SOURCE_DIR}/third_party/escher)
+set_source_files_properties(${CMAKE_SOURCE_DIR}/third_party/escher/escher.c
+    PROPERTIES COMPILE_OPTIONS "-O3;-ffast-math;-w")
 
 # Lets GUI test scripts (test/gui) drive FreeDV. Not for release builds.
 if(UNITTEST)
@@ -405,3 +411,8 @@ if(SIGN_WINDOWS_BINARIES)
             VERBATIM)
     endif (PKCS11_SECONDARY_CERTIFICATE)
 endif(SIGN_WINDOWS_BINARIES)
+
+# Escher weights next to the executable
+add_custom_command(TARGET freedv POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    ${CMAKE_SOURCE_DIR}/third_party/escher/escher.bin $<TARGET_FILE_DIR:freedv>)
+install(FILES ${CMAKE_SOURCE_DIR}/third_party/escher/escher.bin DESTINATION bin)

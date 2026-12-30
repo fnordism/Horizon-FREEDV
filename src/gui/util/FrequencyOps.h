@@ -25,8 +25,10 @@
 #include "../../rig_control/HamlibRigController.h"
 #include "../dialogs/filter_frequency.h"
 
-inline HamlibRigController::Mode GetModeForFrequency(uint64_t frequency, bool useAnalogModes, bool inAnalog)
+inline HamlibRigController::Mode GetModeForFrequency(uint64_t frequency, bool useAnalogModes, bool inAnalog, bool fmModem = false)
 {
+    // Escher is an FM waveform: use FM data, whatever the band.
+    if (fmModem && !inAnalog) return HamlibRigController::DIGFM;
     if (!inAnalog)
     {
         if (useAnalogModes) return HamlibRigController::USB;
