@@ -42,6 +42,9 @@ cmake --build "$root/horizon-build" --parallel "$(nproc)"
 
 # Staging folder, as described in BUILD-WINDOWS.md
 stage="$root/Horizon-FREEDV-8.0.4-stage"
+# the DLL dependency scan has to find the NBeeTV library
+mkdir -p "$root/horizon-build/external/dist/bin"
+cp "$root/nbtv-build/horizon-nbtv/libhorizon-nbtv.dll" "$root/horizon-build/external/dist/bin/"
 rm -rf "$stage"
 cmake --install "$root/horizon-build" --prefix "$stage"
 bin="$stage/bin"
