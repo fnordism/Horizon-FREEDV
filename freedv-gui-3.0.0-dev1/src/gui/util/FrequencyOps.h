@@ -34,7 +34,8 @@ inline constexpr uint64_t EscherMinimumFrequencyHz = 25000000;
 
 inline bool IsEscherRadioModeValid(uint64_t frequency, IRigFrequencyController::Mode mode)
 {
-    return frequency >= EscherMinimumFrequencyHz && mode == IRigFrequencyController::FM;
+    return frequency >= EscherMinimumFrequencyHz &&
+        (mode == IRigFrequencyController::FM || mode == IRigFrequencyController::DIGFM);
 }
 
 // Reporter labels and wire IDs differ for some modems.

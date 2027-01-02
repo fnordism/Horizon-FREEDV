@@ -14,6 +14,7 @@ set(CMAKE_FIND_ROOT_PATH @CMAKE_FIND_ROOT_PATH@)
 set(FREEDV_USING_LLVM_MINGW @FREEDV_USING_LLVM_MINGW@)
 set(FREEDV_PACKAGE_SEARCH_PATHS @FREEDV_PACKAGE_SEARCH_PATHS@;@rade_BINARY_DIR@/src)
 list(APPEND FREEDV_PACKAGE_SEARCH_PATHS ${CMAKE_BINARY_DIR}/external/dist/bin)
+list(APPEND FREEDV_PACKAGE_SEARCH_PATHS ${CMAKE_BINARY_DIR}/legacy_lpcnet_build/src)
 
 set(CMAKE_GET_RUNTIME_DEPENDENCIES_PLATFORM windows+pe)
 set(CMAKE_GET_RUNTIME_DEPENDENCIES_TOOL objdump)
@@ -95,6 +96,8 @@ set( _windlls
     gdiplus.dll
     MSIMG32.dll
     ntdll.dll
+    WINHTTP.dll
+    XmlLite.dll
     CRYPT32.dll
 
     # The below are additional DLLs required when compiled
@@ -149,9 +152,9 @@ while(_deps)
     foreach(_runtime ${_deps})
         message("Looking for ${_runtime}")
         #if(FREEDV_USING_LLVM_MINGW)
-            find_file(RUNTIME_${_runtime} NAMES ${_runtime} PATHS ${FREEDV_PACKAGE_SEARCH_PATHS} REQUIRED)
+            find_file(RUNTIME_${_runtime} NAMES ${_runtime} HINTS ${FREEDV_PACKAGE_SEARCH_PATHS} REQUIRED)
         #else(FREEDV_USING_LLVM_MINGW)
-        #    find_library(RUNTIME_${_runtime} NAMES ${_runtime} PATHS ${FREEDV_PACKAGE_SEARCH_PATHS} REQUIRED)
+        #    find_library(RUNTIME_${_runtime} NAMES ${_runtime} HINTS ${FREEDV_PACKAGE_SEARCH_PATHS} REQUIRED)
         #endif(FREEDV_USING_LLVM_MINGW)
         if(RUNTIME_${_runtime})
             message("Found: ${RUNTIME_${_runtime}}")

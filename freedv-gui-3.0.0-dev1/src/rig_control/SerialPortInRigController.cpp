@@ -34,12 +34,16 @@ SerialPortInRigController::SerialPortInRigController(std::string serialPort, boo
     , currentPttInputState_(false)
     , firstPoll_(true)
     , suspendChanges_(false)
+    , cosLineHigh_(false)
+    , hasLastCosActive_(false)
 {
     // Perform required initialization on successful connection.
     onRigConnected = [&](IRigController*) {
-        // Set RTS and DTR enabled for certain PTT input interfaces.
+        // Keep RTS enabled for PTT input interfaces; use DTR for RX COS output.
         raiseRTS_();
-        raiseDTR_();
+        lowerDTR_();
+        cosLineHigh_ = false;
+        hasLastCosActive_ = false;
 
         // Start polling thread.
         threadExiting_ = false;
@@ -49,6 +53,9 @@ SerialPortInRigController::SerialPortInRigController(std::string serialPort, boo
     };
 
     onRigDisconnected = [&](IRigController*) {
+        lowerDTR_();
+        cosLineHigh_ = false;
+        hasLastCosActive_ = false;
         threadExiting_ = true;
         if (pollThread_.joinable())
         {
@@ -66,6 +73,9 @@ SerialPortInRigController::~SerialPortInRigController()
     auto fut = prom->get_future();
     enqueue_([this, prom]() {
         onRigDisconnected.clear();
+        lowerDTR_();
+        cosLineHigh_ = false;
+        hasLastCosActive_ = false;
 
         threadExiting_ = true;
         if (pollThread_.joinable())
@@ -83,6 +93,29 @@ void SerialPortInRigController::suspendChanges(bool suspend)
 {
     enqueue_([&, suspend]() {
         suspendChanges_ = suspend;
+    });
+}
+
+void SerialPortInRigController::setCos(bool active)
+{
+    enqueue_([this, active]() {
+        if (serialPortHandle_ == COM_HANDLE_INVALID)
+            return;
+
+        const auto now = std::chrono::steady_clock::now();
+        if (active)
+        {
+            lastCosActive_ = now;
+            hasLastCosActive_ = true;
+        }
+
+        const bool latched = active ||
+            (hasLastCosActive_ && (now - lastCosActive_) < std::chrono::milliseconds(400));
+        if (latched != cosLineHigh_)
+        {
+            if (latched) raiseDTR_(); else lowerDTR_();
+            cosLineHigh_ = latched;
+        }
     });
 }
 

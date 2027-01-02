@@ -22,3 +22,24 @@ diff -ur hamlib-4.6-orig/rigs/dummy/flrig.c hamlib-4.6/rigs/dummy/flrig.c
  static int flrig_set_split_freq(RIG *rig, vfo_t vfo, freq_t tx_freq);
  static int flrig_get_split_freq(RIG *rig, vfo_t vfo, freq_t *tx_freq);
  static int flrig_set_split_vfo(RIG *rig, vfo_t vfo, split_t split,
+diff -ur orig/lib/precise_time.c new/lib/precise_time.c
+--- orig/lib/precise_time.c	2026-12-30 08:49:48.439417243 +0000
++++ new/lib/precise_time.c	2026-12-30 08:49:48.452896374 +0000
+@@ -88,6 +88,7 @@
+ // On Windows, use QueryPerformanceCounter and QueryPerformanceFrequency.
+ 
+ #include <windows.h>
++#include <assert.h>
+ 
+ static double PCFreq = 0.0;
+ 
+@@ -96,8 +97,7 @@
+ // TODO(awreece) Actually attempt to compile on windows.
+ // w1hkj - builds OK on mingw32
+ 
+-static void __cdecl init_pcfreq();
+-__declspec(allocate(".CRT$XCU")) void (__cdecl *init_pcfreq_)() = init_pcfreq;
++static void __attribute__((constructor)) init_pcfreq(void);
+ static void __cdecl init_pcfreq()
+ {
+     // Accoring to http://stackoverflow.com/a/1739265/447288, this will

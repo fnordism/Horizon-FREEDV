@@ -992,3 +992,9 @@ if(LINUX)
 endif(LINUX)
 
 endif(UNITTEST)
+
+# APPLTO=0 in the build script: build Horizon's own GUI code without LTO too
+option(HORIZON_APP_LTO "Allow LTO for the freedv target" ON)
+if(NOT HORIZON_APP_LTO)
+    target_compile_options(freedv PRIVATE -fno-lto)
+endif()

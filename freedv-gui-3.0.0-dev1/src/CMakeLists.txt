@@ -490,3 +490,7 @@ if(SIGN_WINDOWS_BINARIES)
             VERBATIM)
     endif (PKCS11_SECONDARY_CERTIFICATE)
 endif(SIGN_WINDOWS_BINARIES)
+
+# Escher decoder: always fully optimised, also in non-Release builds
+set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/../contrib/voice-modems/escher/escher.c
+    PROPERTIES COMPILE_OPTIONS "-O3;-ffast-math")

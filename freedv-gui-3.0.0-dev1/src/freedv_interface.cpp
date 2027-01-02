@@ -463,6 +463,14 @@ IPipelineStep* FreeDVInterface::createReceivePipeline(
     {
         auto pipeline = std::make_unique<AudioPipeline>(inputSampleRate, outputSampleRate);
         pipeline->appendPipelineStep(preparedNeuralRx_.release());
+        if (escherMode_)
+        {
+            auto bwe = new BandwidthExpandStep();
+            auto bypass = new AudioPipeline(bwe->getInputSampleRate(), bwe->getOutputSampleRate());
+            pipeline->appendPipelineStep(new EitherOrStep(
+                +[]() FREEDV_NONBLOCKING { return g_bwExpandEnabled.load(std::memory_order_acquire); },
+                bwe, bypass));
+        }
         return pipeline.release();
     }
     if (legacy_)

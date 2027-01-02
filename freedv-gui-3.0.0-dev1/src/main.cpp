@@ -3162,7 +3162,12 @@ void MainFrame::OnTimer(wxTimerEvent &evt)
     }
     syncState = syncState_;
     if (timerId == ID_TIMER_UPDATE_OTHER)
+    {
+        if (wxGetApp().m_pttInSerialPort)
+            wxGetApp().m_pttInSerialPort->setCos(
+                !txState && !g_analog.load(std::memory_order_acquire) && syncState_ != 0);
         updateHamDvReporting_();
+    }
 
     if (timerId == ID_TIMER_PSKREPORTER)
     {

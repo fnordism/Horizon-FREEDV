@@ -877,6 +877,7 @@ void HamlibRigController::requestCurrentFrequencyModeImpl_()
         case RIG_MODE_PKTUSB: reportedMode = DIGU; break;
         case RIG_MODE_PKTLSB: reportedMode = DIGL; break;
         case RIG_MODE_FM: reportedMode = FM; break;
+        case RIG_MODE_FMN: reportedMode = FM; break;
         case RIG_MODE_PKTFM: reportedMode = DIGFM; break;
         case RIG_MODE_AM: reportedMode = AM; break;
         default: reportedMode = UNKNOWN; break;

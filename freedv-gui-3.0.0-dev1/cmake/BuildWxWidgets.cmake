@@ -1,3 +1,10 @@
+# The GUI flickers when built with LTO: keep wxWidgets out of it.
+# The subdirectory inherits these flags; they are restored at the end of this file.
+set(HORIZON_SAVED_C_FLAGS "${CMAKE_C_FLAGS}")
+set(HORIZON_SAVED_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+string(APPEND CMAKE_C_FLAGS " -fno-lto")
+string(APPEND CMAKE_CXX_FLAGS " -fno-lto")
+
 set(WXWIDGETS_VERSION "3.3.4")
 
 # Ensure that the wxWidgets library is staticly built.
@@ -92,3 +99,6 @@ endif(APPLE)
 get_target_property(WXBUILD_BUILD_DEFS wx::core COMPILE_DEFINITIONS)
 get_target_property(WXBUILD_INCLUDES wx::core INTERFACE_INCLUDE_DIRECTORIES)
 list(REMOVE_ITEM WXBUILD_BUILD_DEFS "WXBUILDING")
+
+set(CMAKE_C_FLAGS "${HORIZON_SAVED_C_FLAGS}")
+set(CMAKE_CXX_FLAGS "${HORIZON_SAVED_CXX_FLAGS}")

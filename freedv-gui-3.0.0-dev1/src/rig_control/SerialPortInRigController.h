@@ -24,6 +24,7 @@
 #define SERIAL_PORT_IN_RIG_CONTROLLER_H
 
 #include <atomic>
+#include <chrono>
 #include <thread>
 #include "IRigPttController.h"
 #include "SerialPortRigController.h"
@@ -38,6 +39,7 @@ public:
     virtual int getRigResponseTimeMicroseconds() override { return 0; /* no support for output */ }
 
     void suspendChanges(bool suspend);
+    void setCos(bool active);
     
 private:
     std::thread pollThread_;
@@ -47,6 +49,9 @@ private:
     bool currentPttInputState_;
     bool firstPoll_;
     bool suspendChanges_;
+    bool cosLineHigh_;
+    bool hasLastCosActive_;
+    std::chrono::steady_clock::time_point lastCosActive_;
 
     // Override to skip termios configuration.
     // This is to work around a bug in the tty0tty kernel driver that causes
