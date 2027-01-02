@@ -1,0 +1,66 @@
+--- a/src/pipeline/RADETransmitStep.h
++++ b/src/pipeline/RADETransmitStep.h
+@@ -71,6 +71,11 @@
+     
+     // For triggering EOO
+     void restartVocoder() FREEDV_NONBLOCKING;
++    void setAuxiliarySource(float (*source)(void*), void* context)
++    {
++        auxiliarySource_ = source;
++        auxiliaryContext_ = context;
++    }
+ 
+     // Returns the length of the EOO, including all silence added at the end. This 
+     // is in terms of number of samples at RADE_MODEM_SAMPLE_RATE (8000 Hz).
+@@ -86,6 +91,8 @@
+ 
+ private:
+     struct rade* dv_;
++    float (*auxiliarySource_)(void*) = nullptr;
++    void* auxiliaryContext_ = nullptr;
+     LPCNetEncState* encState_;
+     GenericFIFO<short> inputSampleFifo_;
+     PreAllocatedFIFO<short, RADE_MODEM_SAMPLE_RATE> outputSampleFifo_;
+--- a/src/pipeline/RADETransmitStep.cpp
++++ b/src/pipeline/RADETransmitStep.cpp
+@@ -246,6 +246,8 @@
+                     // RADE TX handling
+                     int numOut = 0;
+                     FREEDV_BEGIN_VERIFIED_SAFE
++                        if (auxiliarySource_)
++                            rade_tx_set_data_symbol(dv_, auxiliarySource_(auxiliaryContext_));
+                         numOut = rade_tx(dv_, radeOut_, &featureList_[0]);
+                     FREEDV_END_VERIFIED_SAFE
+ 
+--- a/src/pipeline/RADEReceiveStep.h
++++ b/src/pipeline/RADEReceiveStep.h
+@@ -82,11 +82,18 @@
+     void setRxStateFn(realtime_fp<std::atomic<int>*()> const& rxFn) { rxStateFn_ = rxFn; }
+     void* getStateObj() const { return stateObj_; }
+     void setStateObj(void* state) { stateObj_ = state; }
++    void setAuxiliarySink(void (*sink)(void*, float, int), void* context)
++    {
++        auxiliarySink_ = sink;
++        auxiliaryContext_ = context;
++    }
+ 
+ private:
+     std::atomic<int> syncState_;
+     std::atomic<int> snr_;
+     struct rade* dv_;
++    void (*auxiliarySink_)(void*, float, int) = nullptr;
++    void* auxiliaryContext_ = nullptr;
+     FARGANState* fargan_;
+     GenericFIFO<short> inputSampleFifo_;
+     float* pendingFeatures_;
+--- a/src/pipeline/RADEReceiveStep.cpp
++++ b/src/pipeline/RADEReceiveStep.cpp
+@@ -242,6 +242,8 @@
+ 
+         FREEDV_BEGIN_VERIFIED_SAFE
+             nout = rade_rx(dv_, featuresOut_, &hasEooOut, eooOut_, rxFdmOffset_);
++            if (auxiliarySink_ && (hasEooOut || nout > 0))
++                auxiliarySink_(auxiliaryContext_, hasEooOut ? 0.0f : rade_rx_get_data_symbol(dv_), hasEooOut);
+         FREEDV_END_VERIFIED_SAFE
+ 
+         if (hasEooOut && textPtr_ != nullptr)

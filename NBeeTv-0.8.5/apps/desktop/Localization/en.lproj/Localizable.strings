@@ -1,0 +1,71 @@
+// nbtv-gui（Windows 與 Linux 的桌面 app）自己的介面文字：美式英文。
+// 大部分的句子直接沿用 macOS 版的（apps/macos/Localization），這裡只放桌面版多出來、或說法不一樣的
+// （macOS 版的翻譯裡寫著「Mac」「系統設定」的那幾句，在這裡換成不分系統的說法）。
+// 格式和 macOS 版相同：等號左邊是原始碼裡的繁體中文原文（也是索引，不能改），右邊是翻譯；%@、%d 是程式要填進去的值，
+// 要調換順序時寫成 %1$@、%2$d；「原文#1」是數量剛好是 1 的時候用的說法。
+// 建置時會檢查（apps/desktop/tools/gen_strings.cpp）：程式裡的每一句都要有翻譯、要填的值要對得上，不然建不過。
+
+
+// PTT
+"這台電腦沒有裝 Hamlib（找不到 rigctld）" = "Hamlib is not installed on this computer (rigctld not found)";
+"（這台電腦沒有裝 Hamlib）" = "(Hamlib is not installed on this computer)";
+
+// 發射來源
+"要用影片檔，這台電腦要先裝 ffmpeg（圖片檔不需要）" = "Video files need ffmpeg installed on this computer (image files do not)";
+"沒有使用鏡頭的權限" = "No permission to use the camera";
+"這台電腦沒有裝 ffmpeg" = "ffmpeg is not installed on this computer";
+"選擇圖片檔…" = "Choose image files…";
+"選擇資料夾…" = "Choose a folder…";
+
+// 主視窗
+"短波 NBTV" = "HF NBTV";
+"要存成影片，這台電腦要先裝 ffmpeg" = "Saving as video needs ffmpeg installed on this computer";
+"選的是圖片：每次連續送 %d 秒" = "An image is selected: each run sends it for %d seconds";
+"開著的時候會請系統不要因為閒置而睡眠；重新開啟 app 之後要再打開一次。" = "While it is on, the system is asked not to sleep when idle; turn it on again each time the app is reopened.";
+"找不到中文、日文的字型，介面改用英文顯示（可以安裝 Noto Sans CJK 這類字型）" = "No Chinese or Japanese font was found, so the interface is shown in English (install a font such as Noto Sans CJK)";
+"音訊的子系統起不來：%@" = "The audio subsystem could not start: %@";
+"影片已存成「%@」，但找不到字型，沒有印上訊雜比" = "Video saved as “%@”, but no font was found, so the SNR was not stamped";
+"儲存…" = "Save…";
+
+// 設定
+"介面的語言" = "Interface language";
+"跟著系統" = "Same as the system";
+"跟著系統（%@）" = "Same as the system (%@)";
+"跟著系統，或自己指定" = "Follow the system, or pick one";
+
+// 接收：這台電腦來不及解每一張畫面時
+"來不及解" = "Skipped (too slow)";
+"這台電腦解一張畫面比收一張還久，來不及的畫面會略過" = "This computer takes longer to decode a picture than to receive one, so pictures it cannot keep up with are skipped";
+
+// 同時送語音：設定裡語音用的麥克風與喇叭（其餘的句子沿用 macOS 版的）
+"麥克風" = "Microphone";
+"喇叭" = "Speaker";
+
+/* Desktop updater */
+"更新未完成：%@" = "Update incomplete: %@";
+"發現 NBeeTV %@。現在下載並安裝？驗證完成後會重新啟動，個人設定會保留。" = "NBeeTV %@ is available. Download and install it now? The app will restart after verification and keep your settings.";
+"下載並重新啟動" = "Download and Restart";
+"正在下載並驗證更新…" = "Downloading and verifying the update…";
+"新版未能啟動，將繼續使用原本的版本。" = "The update could not start. The previous version will reopen.";
+"需要系統工具 %@ 才能更新。安裝後請再檢查一次。" = "Updating requires the system tool %@. Install it and check again.";
+
+// 找不到模型的權重檔（下載的壓縮檔沒有整個解開：只拿了執行檔，或直接從壓縮檔裡面開啟）；出錯時的訊息與紀錄檔
+"找不到模型的權重檔" = "Model weight files not found";
+"這個程式要和 models 資料夾放在一起才能收發。請把下載的壓縮檔整個解開（不要直接從壓縮檔裡面開啟），再從解開的資料夾開啟 nbtv-gui。" = "This program can only transmit and receive with the models folder next to it. Extract the whole downloaded archive (do not open the program from inside the archive), then start nbtv-gui from the extracted folder.";
+"找過的位置：%@" = "Looked in: %@";
+"缺少模型" = "Models missing";
+"程式發生錯誤，無法繼續：%@" = "The program ran into an error and cannot continue: %@";
+"紀錄檔：%@" = "Log file: %@";
+
+// 解錄音檔（2026-12-02）
+"這種聲音檔要有 ffmpeg 才讀得了（WAV 不必）" = "This kind of audio file needs ffmpeg (WAV does not)";
+
+// 設定精靈
+"有裝置同名。請先拔掉其他同名裝置，再按「重新尋找」。" = "Several devices have the same name. Unplug the others, then choose “Search again”.";
+"先前選的音效卡已移除。請回上一步重新選擇。" = "The selected sound card was disconnected. Go back and choose it again.";
+"長按 BAND（MODE）選 DATA，把選單 08-12「DATA BFO」設為 USB，再看螢幕有沒有顯示 D-U。" = "Hold BAND (MODE) and select DATA. In menu 08-12, set DATA BFO to USB, then check that the display shows D-U.";
+"有裝置同名。請拔掉其他同名裝置，再重新比對。" = "Several devices have the same name. Unplug the others, then start the check again.";
+"正在讀取型號清單…" = "Loading radio models…";
+
+// 快捷鍵（桌面版修飾鍵說明）
+"請搭配 Ctrl、Alt 或使用功能鍵（F1–F12），並避開系統快捷鍵。" = "Use Ctrl or Alt with a key, or a function key (F1–F12), avoiding reserved system shortcuts.";

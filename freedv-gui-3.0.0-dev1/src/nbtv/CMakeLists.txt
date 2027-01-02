@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+add_library(horizon-nbtv SHARED engine.cpp)
+target_compile_features(horizon-nbtv PRIVATE cxx_std_20)
+target_compile_definitions(horizon-nbtv PRIVATE HORIZON_NBTV_BUILD)
+target_link_libraries(horizon-nbtv PRIVATE nbtv::voice)

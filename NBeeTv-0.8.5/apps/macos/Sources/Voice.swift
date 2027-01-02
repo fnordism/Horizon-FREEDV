@@ -1,0 +1,491 @@
+// 即時語音：純語音以 FreeDV RADE V1 或 V2 收發麥克風語音；以下分頻版面同時送畫面。
+//   標準、窄  給 FM 用的模式。通道的音訊頻帶切成兩段，語音在低的一段（360–1220 Hz），畫面放慢之後搬到高的一段（1335 Hz 起）。
+//             語音的編解碼器是 FreeDV 的 RADE V2。
+//   短波分頻 V2  模式 8–14 的畫面沿用「窄」的頻帶與速度，低頻留給 RADE V2。
+// 以前另有短波的「疊加 V1、V2」（RADE 的語音直接加在畫面的頻帶上），2026-12 拿掉了：實測效果不好。
+// 舊設定裡的 overlay、overlay-v2 讀成短波分頻 V2（VoiceLayout.stored）；核心與命令列工具 nbtv-duplex 還留著那兩種版面。
+// 編解碼器在核心之外的 voice 模組；建置時沒有把它編進來的話，Voice.available 是 false，介面上不會出現這個功能。
+// 合成與分離由核心做（nbtv.h 的 nbtv_duplex_*）。
+import CNBTV
+import AVFoundation
+import CoreAudio
+import Foundation
+
+enum VoiceSource: String, CaseIterable {
+    case microphone, video
+    var title: String { self == .video ? L("影片音軌") : L("麥克風") }
+}
+
+/// 版面：語音與畫面怎麼放在同一個音訊通道裡。
+enum VoiceLayout: String, CaseIterable {
+    case standard   // 畫面放慢 1.5 倍，佔到 2866 Hz
+    case narrow     // 畫面放慢 1.8 倍，只佔到 2611 Hz：給音訊上緣比較窄的電台
+    case hfSplitV2 = "hf-split-v2"
+
+    case voiceOnlyV1 = "voice-only-v1", voiceOnlyV2 = "voice-only-v2"
+
+    var voiceOnly: Bool { self == .voiceOnlyV1 || self == .voiceOnlyV2 }
+
+    /// 設定裡存的值 → 版面。拿掉的短波疊加（overlay、overlay-v2）一樣是給短波的模式，換成短波分頻 V2；不認得的是 nil。
+    static func stored(_ value: String?) -> VoiceLayout? {
+        if value == "overlay" || value == "overlay-v2" { return .hfSplitV2 }
+        return value.flatMap(VoiceLayout.init(rawValue:))
+    }
+
+    var code: Int32 {
+        switch self {
+        case .voiceOnlyV1: return NBTV_DUPLEX_OVERLAY
+        case .voiceOnlyV2: return NBTV_DUPLEX_OVERLAY_V2
+        case .standard: return NBTV_DUPLEX_STANDARD
+        case .narrow, .hfSplitV2: return NBTV_DUPLEX_NARROW
+        }
+    }
+    /// 介面上的名稱
+    var title: String {
+        switch self {
+        case .voiceOnlyV1: return L("純語音 V1")
+        case .voiceOnlyV2: return L("純語音 V2")
+        case .standard: return L("標準")
+        case .narrow: return L("窄")
+        case .hfSplitV2: return L("短波分頻 V2")
+        }
+    }
+    var receiveFamily: ReceiveFamily {
+        switch self {
+        case .standard, .narrow: return .fm
+        case .hfSplitV2, .voiceOnlyV1, .voiceOnlyV2: return .shortwave
+        }
+    }
+    /// 分頻版面使用 RADE V2，純語音使用所選版本。
+    var codec: Int32 { nbtv_duplex_voice_codec(code) }
+    /// FreeDV Reporter 的通報模式：影像＋語音回報 RADEV2 + containing_mode="NBeeTV"，純語音 V2／V1 分別回報 RADEV2／RADEV1。
+    var reporterMode: Int32 {
+        switch self {
+        case .voiceOnlyV1: return Int32(NBTV_REPORTER_MODE_RADEV1)
+        case .voiceOnlyV2: return Int32(NBTV_REPORTER_MODE_RADEV2)
+        case .standard, .narrow, .hfSplitV2: return Int32(NBTV_REPORTER_MODE_NBEETV)
+        }
+    }
+    /// 一幀在空中的時間是原來的幾倍
+    var slowFactor: Double { nbtv_duplex_slow_factor(code) }
+    /// 畫面佔到多高的頻率（Hz）
+    var pictureHighHz: Double { nbtv_duplex_picture_high_hz(code) }
+    /// 這個模式能不能照這個版面和語音一起送。
+    func supports(_ mode: ModeInfo?) -> Bool {
+        if voiceOnly { return true }
+        guard let mode else { return false }
+        return mode.receiveFamily == receiveFamily
+    }
+    /// 語音排進輸出佇列之後，墊到這麼多才開始送。語音是一段一段編出來的：RADE V2 每段 40 毫秒（墊三段）
+    var startSeconds: Double { 0.12 }
+    /// 和語音一起送時，結尾留這麼久的靜音（平常是 0.1 秒）：語音的「結束」標記要在放開 PTT 之前送完。
+    /// 要放得下墊著的那些、最後不滿一段補滿的、和標記本身（RADE V2 是 120 毫秒）
+    var endSeconds: Double { 0.45 }
+    /// 語音的佇列中途空掉之後，輸出要等到停的長度是這麼多個取樣（48 kHz）的整數倍才接回去，對方的接收端才不必重新同步
+    /// （見 AudioOutput.voiceGapStep）。RADE V2 是一個數據幀（1920 個，40 毫秒）
+    var gapSamples: Int { Int(nbtv_voice_gap_samples(codec)) * NBTV.sampleRate / Int(NBTV_VOICE_SIGNAL_RATE) }
+}
+
+enum Voice {
+    /// 這份 app 有沒有把語音的編解碼器編進來
+    static let available = nbtv_voice_available() != 0
+    /// 編解碼器的名稱與版本，例如「FreeDV RADE V1 + V2 (rade_c 28d4483)」
+    static var codecName: String { String(cString: nbtv_voice_description()) }
+    /// 喇叭那一頭：解出來的語音墊到這麼多才開始播，積到上限就先不排新的（兩邊音效卡的快慢不會剛好一樣）
+    static let speakerStartSeconds = 0.15
+    static let speakerLimitSeconds = 0.8
+}
+
+/// 發射端：麥克風的語音（48 kHz）→「語音那一半」的音訊（48 kHz，已經放到語音該在的頻段、照比例調好音量），
+/// 播放時一個取樣一個取樣加到畫面那一半上（AudioOutput.enqueueVoice）。只能在同一條佇列上用。
+final class VoiceSender {
+    private let encoder: OpaquePointer
+    private let mixer: OpaquePointer
+    private var iq = [Float](repeating: 0, count: 2 * 2048)
+
+    /// modeID 目前沒有用到：語音和畫面一樣大（核心預設的 0 dB，和 CoreTransmitter.setDuplex 給的同一個值）。
+    init?(layout: VoiceLayout, modeID: Int) {
+        guard let encoder = nbtv_voice_tx_create(layout.codec) else { return nil }
+        guard let mixer = nbtv_duplex_tx_create(layout.code) else {
+            nbtv_voice_tx_destroy(encoder)
+            return nil
+        }
+        self.encoder = encoder
+        self.mixer = mixer
+    }
+
+    deinit {
+        nbtv_voice_tx_destroy(encoder)
+        nbtv_duplex_tx_destroy(mixer)
+    }
+
+    /// 推入語音，回傳多出來的那一段音訊（還沒湊滿一段時是空的）。
+    func process(_ speech: [Float], source: VoiceSource) -> [Float] {
+        speech.withUnsafeBufferPointer { pcm in
+            switch source {
+            case .microphone: nbtv_voice_tx_push(encoder, pcm.baseAddress, Int32(pcm.count))
+            case .video: nbtv_voice_tx_push_movie(encoder, pcm.baseAddress, Int32(pcm.count))
+            }
+        }
+        return drain()
+    }
+
+    func takeMoviePeak() -> Float { nbtv_voice_tx_take_movie_peak(encoder) }
+
+    /// 這一次發射的語音結束：送出剩下的，加上「結束」的標記（對方的接收端看到它就知道講完了），並把濾波器裡的尾巴擠出來。
+    func finish() -> [Float] {
+        nbtv_voice_tx_finish(encoder)
+        var out = drain()
+        let quiet = [Float](repeating: 0, count: 2 * 400)   // 50 毫秒的靜音
+        nbtv_duplex_tx_push_voice(mixer, quiet, 400)
+        out += take()
+        return out
+    }
+
+    private func drain() -> [Float] {
+        while true {
+            let n = nbtv_voice_tx_read(encoder, &iq, 2048)
+            guard n > 0 else { break }
+            nbtv_duplex_tx_push_voice(mixer, iq, n)
+        }
+        return take()
+    }
+
+    private func take() -> [Float] {
+        let pending = Int(nbtv_duplex_tx_pending_voice(mixer))
+        guard pending > 0 else { return [] }
+        var out = [Float](repeating: 0, count: pending)
+        nbtv_duplex_tx_read(mixer, &out, Int32(pending))
+        return out
+    }
+}
+
+/// 標準 V2 與純語音 V1 沒有可驗證的圖片呼號，也不帶 containing_mode。
+enum VoiceReport: Equatable {
+    case nbeeTV(String, Double)
+    case radeV2(Double)
+    case radeV1(Double)
+}
+
+/// 語音和影像分開估計頻偏。未鎖定時只有方向，不能拿嘗試中的校正量當測量值。
+enum VoiceTuning: Equatable {
+    case locked(hz: Int, corrected: Bool)
+    case searching(high: Bool)
+
+    init?(_ reading: nbtv_voice_tuning, synced: Bool) {
+        if synced {
+            guard let hz = Int(exactly: reading.offset_hz.rounded()) else { return nil }
+            self = .locked(hz: hz, corrected: reading.corrected != 0)
+        } else {
+            guard reading.mistune != 0 else { return nil }
+            self = .searching(high: reading.mistune > 0)
+        }
+    }
+
+    var offsetText: String? {
+        guard case let .locked(hz, _) = self else { return nil }
+        return (hz < 0 ? "−\(hz.magnitude)" : "+\(hz)") + " Hz"
+    }
+
+    var detail: String {
+        switch self {
+        case let .locked(_, corrected):
+            let value = offsetText ?? "—"
+            return corrected ? L("語音頻偏 %@ · 已自動校正", value) : L("語音頻偏 %@", value)
+        case let .searching(high):
+            return high ? L("語音頻率偏高，嘗試自動校正") : L("語音頻率偏低，嘗試自動校正")
+        }
+    }
+}
+
+/// 接收端：電台收到的音訊（48 kHz）→ 分出語音那一段 → 解出語音（48 kHz）。只能在同一條佇列上用。
+final class VoiceReceiver {
+    private let splitter: OpaquePointer?
+    private let decoder: OpaquePointer?
+    private let follower: OpaquePointer?
+    private var iq = [Float](repeating: 0, count: 2 * 2048)
+    private var speech = [Float](repeating: 0, count: 9600)
+
+    init?(layout: VoiceLayout, followPause: Bool = false) {
+        if followPause, !layout.voiceOnly, layout.codec == NBTV_VOICE_RADE_V2 {
+            guard let follower = nbtv_voice_follow_rx_create() else { return nil }
+            self.follower = follower
+            self.splitter = nil
+            self.decoder = nil
+            return
+        }
+        self.follower = nil
+        guard let decoder = nbtv_voice_rx_create(layout.codec) else { return nil }
+        guard let splitter = nbtv_duplex_rx_create(layout.code) else {
+            nbtv_voice_rx_destroy(decoder)
+            return nil
+        }
+        nbtv_duplex_rx_enable(splitter, 0, 1)   // 畫面那一路由另一個接收機自己分
+        self.splitter = splitter
+        self.decoder = decoder
+    }
+
+    deinit {
+        nbtv_voice_follow_rx_destroy(follower)
+        nbtv_duplex_rx_destroy(splitter)
+        nbtv_voice_rx_destroy(decoder)
+    }
+
+    /// 回到剛建立的狀態（重新開始接收時）。
+    func reset() {
+        if let follower { nbtv_voice_follow_rx_reset(follower); return }
+        nbtv_duplex_rx_reset(splitter)
+        nbtv_voice_rx_reset(decoder)
+    }
+
+    /// 推入收到的音訊，回傳解出來的語音（沒有同步到語音的訊號時是空的）。
+    func process(_ samples: [Float]) -> [Float] {
+        if let follower {
+            samples.withUnsafeBufferPointer { nbtv_voice_follow_rx_push(follower, $0.baseAddress, Int32($0.count)) }
+            let count = nbtv_voice_follow_rx_available(follower)
+            guard count > 0 else { return [] }
+            var out = [Float](repeating: 0, count: Int(count))
+            nbtv_voice_follow_rx_read(follower, &out, count)
+            return out
+        }
+        samples.withUnsafeBufferPointer { nbtv_duplex_rx_push(splitter, $0.baseAddress, Int32($0.count)) }
+        while true {
+            let n = nbtv_duplex_rx_read_voice(splitter, &iq, 2048)
+            guard n > 0 else { break }
+            nbtv_voice_rx_push(decoder, iq, n)
+        }
+        var out: [Float] = []
+        while true {
+            let n = Int(nbtv_voice_rx_read(decoder, &speech, Int32(speech.count)))
+            guard n > 0 else { break }
+            out.append(contentsOf: speech[0..<n])
+        }
+        return out
+    }
+
+    /// 影像接收時自動跟隨到標準 V2 的語音頻帶。
+    var standard: Bool { nbtv_voice_follow_rx_standard(follower) != 0 }
+
+    var tuning: nbtv_voice_tuning {
+        if let follower { return nbtv_voice_follow_rx_get_tuning(follower) }
+        return nbtv_voice_rx_get_tuning(decoder)
+    }
+
+    /// 影像模式下獨立偵測兩個頻帶，維持原有的喇叭與錄音選路。
+    var monitoredV2: VoiceReport? {
+        guard let follower else { return nil }
+        var snr: Float = 0
+        switch Int(nbtv_voice_follow_rx_report(follower, &snr)) {
+        case NBTV_VOICE_REPORT_STANDARD: return .radeV2(Double(snr))
+        case NBTV_VOICE_REPORT_SPLIT: return .nbeeTV("", Double(snr))
+        default: return nil
+        }
+    }
+
+    /// 目前是不是同步到語音的訊號、訊雜比的估計（dB），以及到目前為止收到幾次「結束」的標記。
+    var status: (synced: Bool, snrDb: Double, oversEnded: Int) {
+        var s = nbtv_voice_rx_status()
+        if let follower { nbtv_voice_follow_rx_get_status(follower, &s) }
+        else { nbtv_voice_rx_get_status(decoder, &s) }
+        return (s.synced != 0, Double(s.snr_db), Int(s.overs_ended))
+    }
+}
+
+/// 每次只讀播放器剛播過的一段。拖曳、循環或介面停頓時直接跟到新位置，不把等待期間的音訊累積到電台輸出。
+final class MovieVoiceInput {
+    private var reader: MovieAudioReader?
+    private var track: AVAssetTrack?
+    private var generation = -1
+    private var cursor = 0
+    private var lastTick = ProcessInfo.processInfo.systemUptime
+
+    func pull(track: MovieAudioTrack?, position: Double, generation: Int, now: Double) throws -> [Float] {
+        let rate = Double(NBTV.sampleRate)
+        let elapsed = min(NBTV.sampleRate / 4, max(0, Int(((now - lastTick) * rate).rounded())))
+        lastTick = now
+        let end = max(0, Int((position * rate).rounded()))
+        let advanced = end - cursor
+        if track?.track !== self.track || generation != self.generation || advanced < 0 || advanced > NBTV.sampleRate / 4 {
+            self.track = track?.track
+            self.generation = generation
+            cursor = end
+            reader = nil
+            if let track { reader = try MovieAudioReader(track: track, from: end) }
+        }
+        let start = cursor
+        cursor = end
+        if start < end { return try reader?.read(start..<end) ?? [Float](repeating: 0, count: end - start) }
+        return [Float](repeating: 0, count: elapsed)   // 暫停時維持語音時鐘
+    }
+}
+
+/// 麥克風或影片音軌 → 編碼 → 輸出的語音佇列。解碼檔案與語音編碼都在自己的佇列上做。
+final class VoiceTransmitPath {
+    private let microphone = AudioInput()
+    private let queue = DispatchQueue(label: "nbtv.voice.tx", qos: .userInitiated)
+    // 以下只在 queue 上讀寫
+    private var sender: VoiceSender?
+    private var pauseSender: PauseVoiceSender?
+    private var movie: MovieVoiceInput?
+    private weak var output: AudioOutput?
+    private var active = false
+    private var level = -120.0
+    private let levelLock = NSLock()
+
+    init() {
+        microphone.onSamples = { [weak self] samples in
+            guard let self else { return }
+            self.queue.async { self.feed(samples) }
+        }
+    }
+
+    /// 麥克風顯示輸入的均方根；影片顯示進入編碼器的 PCM 峰值，單位都是 dBFS。
+    var levelDb: Double {
+        levelLock.lock()
+        defer { levelLock.unlock() }
+        return level
+    }
+
+    /// 開始。microphoneID 是 nil 時不開任何裝置（測試用：語音由 speak 給）。開不了麥克風時丟出錯誤，這條路不會啟動。
+    func start(layout: VoiceLayout, modeID: Int, microphoneID: AudioDeviceID?, output: AudioOutput,
+               switchOnPause: Bool = false) throws {
+        var ready = false
+        queue.sync {
+            let canSwitch = layout == .hfSplitV2 && switchOnPause
+            sender = canSwitch ? nil : VoiceSender(layout: layout, modeID: modeID)
+            pauseSender = canSwitch ? PauseVoiceSender() : nil
+            self.output = output
+            active = sender != nil || pauseSender != nil
+            ready = active
+            setLevel(-120)
+        }
+        guard ready else { throw AudioIOError(message: L("語音的編解碼器開不起來")) }
+        guard let microphoneID else { return }
+        do {
+            try microphone.start(deviceID: microphoneID)
+        } catch {
+            queue.sync { active = false }
+            throw error
+        }
+    }
+
+    /// 測試用：當成麥克風收到了這一段語音（48 kHz）。
+    func speak(_ samples: [Float]) {
+        queue.async { self.feed(samples) }
+    }
+
+    /// 保留麥克風、佇列與裝置時鐘。回傳前一個頻帶在語音輸出佇列中的結束位置。
+    func switchPauseVoice(standard: Bool) -> Int64? {
+        queue.sync {
+            guard active, let pauseSender, let output,
+                  nbtv_pause_tx_switch(pauseSender.handle, standard ? 1 : 0) == 1 else { return nil }
+            return output.enqueueVoiceTransition(pauseSender.take())
+        }
+    }
+
+    /// 影片來源用同一個 VoiceSender，完全不開麥克風。播放器的位置只能在主執行緒取一次快照。
+    func startMovie(layout: VoiceLayout, modeID: Int, video: VideoFileSource, output: AudioOutput) throws {
+        try start(layout: layout, modeID: modeID, microphoneID: nil, output: output)
+        let track = video.seeking ? nil : video.audioTrack
+        let position = video.position, generation = video.seekGeneration
+        try queue.sync {
+            let source = MovieVoiceInput()
+            _ = try source.pull(track: track, position: position, generation: generation, now: ProcessInfo.processInfo.systemUptime)
+            movie = source
+        }
+    }
+
+    func updateMovie(_ video: VideoFileSource?, onError: @escaping (Error) -> Void) {
+        let track = video?.seeking == true ? nil : video?.audioTrack
+        let position = video?.position ?? 0, generation = video?.seekGeneration ?? -1
+        let now = ProcessInfo.processInfo.systemUptime
+        queue.async {
+            guard self.active, let movie = self.movie else { return }
+            do {
+                let pcm = try movie.pull(track: track, position: position, generation: generation, now: now)
+                self.feed(pcm, source: .video)
+            } catch {
+                self.movie = nil
+                DispatchQueue.main.async { onError(error) }
+            }
+        }
+    }
+
+    /// 這一次發射快結束了：不再收麥克風，把剩下的語音與「結束」的標記排進去。
+    func finish() {
+        microphone.stop()
+        queue.sync {
+            guard active else { return }
+            active = false
+            movie = nil
+            if let pauseSender {
+                nbtv_pause_tx_finish(pauseSender.handle)
+                output?.finishVoice(pauseSender.take())
+            } else if let sender {
+                output?.finishVoice(sender.finish())
+            }
+        }
+    }
+
+    /// 立刻停下來（發射結束或中止）。
+    func stop() {
+        microphone.stop()
+        queue.sync {
+            active = false
+            movie = nil
+            sender = nil
+            pauseSender = nil
+            output = nil
+            setLevel(-120)
+        }
+    }
+
+    private func setLevel(_ value: Double) {
+        levelLock.lock()
+        level = value
+        levelLock.unlock()
+    }
+
+    private func feed(_ samples: [Float], source: VoiceSource = .microphone) {
+        guard active, !samples.isEmpty else { return }
+        let voice: [Float]
+        if let pauseSender {
+            nbtv_pause_tx_push(pauseSender.handle, samples, Int32(samples.count))
+            voice = pauseSender.take()
+        } else if let sender {
+            voice = sender.process(samples, source: source)
+        } else {
+            return
+        }
+        switch source {
+        case .video:
+            guard let sender else { return }
+            setLevel(20 * log10(max(Double(sender.takeMoviePeak()), 1e-6)))
+        case .microphone:
+            var energy = 0.0
+            for v in samples where v.isFinite { energy += Double(v) * Double(v) }
+            setLevel(10 * log10(max(energy / Double(samples.count), 1e-12)))
+        }
+        if !voice.isEmpty { output?.enqueueVoice(voice) }
+    }
+
+    private final class PauseVoiceSender {
+        let handle: OpaquePointer
+
+        init?() {
+            guard let handle = nbtv_pause_tx_create() else { return nil }
+            self.handle = handle
+        }
+
+        deinit { nbtv_pause_tx_destroy(handle) }
+
+        func take() -> [Float] {
+            let count = nbtv_pause_tx_available(handle)
+            guard count > 0 else { return [] }
+            var samples = [Float](repeating: 0, count: Int(count))
+            let n = Int(nbtv_pause_tx_read(handle, &samples, count))
+            if n < samples.count { samples.removeLast(samples.count - n) }
+            return samples
+        }
+    }
+}

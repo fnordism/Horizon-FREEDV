@@ -1,0 +1,12 @@
+Horizon FREEDV v8.0.7 - Bluetooth PTT for Windows
+Bluetooth PTT contribution by Manfred (DJ5BM).
+
+With the modem stopped, open Settings > Settings > Rig Control > PTT Options.
+Use Scan to select a compatible Bluetooth button, enable Bluetooth PTT and
+apply the settings. The button uses the existing radio PTT output. Press to
+transmit and release to return to receive.
+
+The helper supports AnyTone BP-02 and the PRYME PTT-Z compatibility profile.
+Device behavior may vary by firmware. The PRYME profile and the end-to-end
+radio behavior require verification with physical hardware. The Windows
+helper is built from src/rig_control/ble-ptt with the .NET 8 SDK.

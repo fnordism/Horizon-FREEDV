@@ -1,0 +1,4 @@
+PACE V1 by Pieter Ibelings (N4IP)
+https://github.com/ibelinp/pace-vocoder
+Upstream commit e51de5faa65c0e873a43304a7f12d87db74befb6
+Code and weights are MIT licensed. Horizon uses its existing UTF-8 model loader in net.c.

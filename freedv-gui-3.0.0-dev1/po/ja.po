@@ -1,0 +1,4223 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the FreeDV package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Horizon FREEDV 3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/freedv/freedv-gui/issues\n"
+"POT-Creation-Date: 2026-12-11 21:01+0100\n"
+"Last-Translator: Horizon FREEDV\n"
+"Language-Team: Horizon FREEDV\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/gui/controls/MsgListPopup.cpp
+msgid "Right click for more options"
+msgstr "右クリックして、より多くのオプション"
+
+#: src/gui/controls/PropagationStrip.cpp
+msgid "Source: HamQSL (N0NBH)"
+msgstr "ソース: HamQSL (N0NBH)"
+
+#: src/gui/controls/PropagationStrip.cpp
+msgid "Latest update unavailable"
+msgstr "最新アップデートはご利用いただけません"
+
+#: src/gui/controls/PropagationStrip.cpp
+msgid "Day"
+msgstr "日 日 日"
+
+#: src/gui/controls/PropagationStrip.cpp
+msgid "Night"
+msgstr "ナイトナイトナイト"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ Station"
+msgstr "QRZ 局情報"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ account..."
+msgstr "QRZアカウント..."
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Open QRZ"
+msgstr "QRZ を開く"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Select a station"
+msgstr "局を選択してください"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Click to copy the callsign."
+msgstr "コールサインをコピーするには、クリックします。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Callsign copied."
+msgstr "コピーしたコールサイン。"
+
+#: src/gui/dialogs/QrzPanel.cpp src/gui/dialogs/dlg_options.cpp
+#: src/gui/dialogs/freedv_reporter.cpp src/main.cpp
+msgid "FreeDV Reporter"
+msgstr "FreeDV Reporter"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Click to enlarge the QRZ profile photo."
+msgstr "QRZプロファイル写真を拡大するには、クリックしてください。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ"
+msgstr "QRZの特長"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "No QRZ photo is available for this station."
+msgstr "こちらの駅では、QRZフォトはご利用いただけません。"
+
+#: src/gui/dialogs/QrzPanel.cpp src/gui/dialogs/dlg_options.cpp
+msgid "QRZ account"
+msgstr "QRZアカウント"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "XML profile access and QRZ Logbook statistics use separate credentials."
+msgstr "XMLプロファイルアクセスとQRZログブックの統計は、別々の認証情報を使用します。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Username"
+msgstr "ユーザ名"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Password"
+msgstr "パスワード"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Logbook API key"
+msgstr "ログブック API キー"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Test logbook key"
+msgstr "ログブックキーのテスト"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Could not contact QRZ."
+msgstr "QRZへのお問い合わせはお受けできません。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Key changed. Test again."
+msgstr "キーが変更されました。再度テストして下さい。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Enter a valid Logbook API key."
+msgstr "有効なLogbook APIキーを入力してください。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ accepted the key."
+msgstr "QRZはキーを受け入れました。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ rejected the key."
+msgstr "QRZ はキーを拒否しました。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Unexpected response from QRZ."
+msgstr "QRZからの期待外応答。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ denied access."
+msgstr "QRZはアクセスを拒否しました。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+#, c-format
+msgid "QRZ returned HTTP %lu."
+msgstr "QRZ は HTTP %lu を返しました。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Could not start the test."
+msgstr "試験を開始できません。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Checking QRZ..."
+msgstr "QRZをチェックする..."
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Remove credentials"
+msgstr "資格情報を削除"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Save and sync logbook"
+msgstr "ログブックの保存と同期"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Windows could not remove the QRZ credentials."
+msgstr "WindowsはQRZの資格情報を削除できませんでした。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Windows could not remove the logbook key."
+msgstr "Windowsはログブックキーを削除できません。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Enter both XML credentials, or leave both empty for logbook-only access."
+msgstr "両方のXML認証を入力するか、ログブック専用のアクセスのために空に残します。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Check the QRZ Logbook API key."
+msgstr "QRZ ログブック API キーを確認してください。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Windows could not save the QRZ credentials."
+msgstr "WindowsはQRZの資格情報を保存できませんでした。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Integrated QRZ sign-in is available in the Windows version."
+msgstr "統合QRZのサインインはWindows版で利用できます。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Set the Logbook API key"
+msgstr "ログブック API キーを設定する"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Reading QRZ..."
+msgstr "QRZを読む..."
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ Logbook requires Windows"
+msgstr "QRZのログブックはWindowsが必要です"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ connection failed"
+msgstr "QRZ接続が失敗しました"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "No FreeDV QSO in this logbook"
+msgstr "このログブックでFreeDV QSOがない"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Worked / confirmed"
+msgstr "勤務/確認"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ access refused. Check the Logbook API key and QRZ subscription."
+msgstr "QRZアクセスは拒否されました。ログブックAPIキーとQRZサブスクリプションを確認してください。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ refused the logbook request."
+msgstr "QRZはログリクエストを拒否しました。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Unreadable or incomplete QRZ response."
+msgstr "未読・不備なQRZ対応"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ rate limit. Try again later."
+msgstr "QRZ レートの制限. 後でもう一度お試しください."
+
+#: src/gui/dialogs/QrzPanel.cpp
+#, c-format
+msgid "QRZ server error (HTTP %lu)."
+msgstr "QRZサーバエラー(HTTP%lu)"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ connection failed. Check the network and try again."
+msgstr "QRZ接続が失敗しました。ネットワークを確認し、もう一度お試しください。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+#, c-format
+msgid "%.0f km"
+msgstr "%.0f の km"
+
+#: src/gui/dialogs/QrzPanel.cpp
+#, c-format
+msgid "%.0f mi"
+msgstr "%.0f の mi"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Click to show the station region."
+msgstr "クリックしてステーションエリアを表示します。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Add your QRZ credentials in Settings to load the station profile."
+msgstr "設定でQRZ資格情報を追加して、ステーションプロファイルをロードします。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Loading QRZ profile..."
+msgstr "QRZのプロファイルをロードする..."
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Unable to start the QRZ lookup."
+msgstr "QRZの外観を始めることができません。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ is unavailable. Check the connection and try again."
+msgstr "QRZはご利用いただけません。 接続を確認してもう一度お試しください。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ sign-in failed. Check your username, password and XML access."
+msgstr "QRZ のサインインが失敗しました。ユーザー名、パスワード、XML アクセスを確認してください。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "Callsign not found on QRZ."
+msgstr "QRZにないコールサイン。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ returned no profile. Check your XML Logbook Data access."
+msgstr "QRZ はプロファイルを返さない。XML ログブックのデータアクセスを確認してください。"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "QRZ photo"
+msgstr "QRZフォト"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "FreeDV Logbook"
+msgstr "FreeDV ログブック"
+
+#: src/gui/dialogs/QrzPanel.cpp
+msgid "W Worked   C Confirmed"
+msgstr "W 作業済み C 確認済み"
+
+#: src/gui/dialogs/ReporterMap.cpp
+msgid "Scroll to zoom, drag to move, click a station to open its QRZ card."
+msgstr "スクロールしてズーム、ドラッグして移動、駅をクリックしてQRZカードを開きます。"
+
+#: src/gui/dialogs/ReporterMap.cpp
+msgid "Detailed map unavailable. Showing the offline map."
+msgstr "詳しい地図は利用できません。 オフラインマップを表示 。"
+
+#: src/gui/dialogs/ReporterMap.cpp
+msgid "Detailed map needs Microsoft Edge WebView2."
+msgstr "詳細な地図は、Microsoft Edge WebView2 が必要です。"
+
+#: src/gui/dialogs/ReporterMap.cpp
+msgid "Detailed map could not start."
+msgstr "詳しい地図は開始できませんでした。"
+
+#: src/gui/dialogs/ReporterMap.cpp
+msgid "Loading detailed map..."
+msgstr "詳細な地図をロードする..."
+
+#: src/gui/dialogs/ReporterMap.cpp
+msgid "Detailed map is unavailable in this build."
+msgstr "このビルドでは、詳細マップが利用できません。"
+
+#: src/gui/dialogs/ReporterMap.cpp
+msgid "Set your own locator in Reporting to show the route."
+msgstr "自分のロケータをレポーティングで設定し、ルートを表示します。"
+
+#: src/gui/dialogs/ReporterMap.cpp
+msgid "Select a station with a valid locator."
+msgstr "有効なロケータが付いている場所を選んで下さい。"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Start Recording"
+msgstr "記録の開始"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Recording Settings"
+msgstr "記録設定"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Recording suffix:"
+msgstr "録音のサフィックス:"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Recording type:"
+msgstr "録音のタイプ:"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Off Air"
+msgstr "空気を離れて"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Decoded"
+msgstr "デコード"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Both"
+msgstr "両方とも"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Recording format:"
+msgstr "録音のフォーマット:"
+
+#: src/gui/dialogs/begin_recording.cpp
+msgid "Start"
+msgstr "スタート"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Mic Audio Pre-Processing"
+msgstr "Mic 可聴周波事前処理"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "TX Noise Suppression"
+msgstr "TXノイズ抑制"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Enable noise suppression, dereverberation, AGC of mic signal"
+msgstr "ノイズ抑制、分散、マイク信号のAGCを有効にします。"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "AGC"
+msgstr "AGCの特長"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Automatic level control for microphone. Peak limiting stays on when this is off."
+msgstr "マイクの自動レベルの制御。ピーク制限は、このオフ時にとどまります。"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Speaker Audio Post-Processing"
+msgstr "スピーカーの可聴周波後処理"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "BW Expander"
+msgstr "BWエクスパンダー"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid ""
+"Expands RADE RX audio to 24kHz. Requires speaker or headset capable of >16kHz sample rate."
+msgstr "RADE RX の音声を 24kHz に拡大します。 スピーカーまたはヘッドセットを >16kHz サンプルレートで使用できます。"
+
+#: src/gui/dialogs/dlg_filter.cpp src/topFrame.cpp
+msgid "Enable"
+msgstr "有効活用"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Default"
+msgstr "デフォルト"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Vol"
+msgstr "コラム"
+
+#: src/gui/dialogs/dlg_filter.cpp src/topFrame.cpp
+msgid "Bass"
+msgstr "ベース"
+
+#: src/gui/dialogs/dlg_filter.cpp src/topFrame.cpp
+msgid "Mid"
+msgstr "ミッドタウン"
+
+#: src/gui/dialogs/dlg_filter.cpp src/topFrame.cpp
+msgid "Treble"
+msgstr "トレブル"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Microphone In Equaliser"
+msgstr "Equaliserのマイク"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Speaker Out Equaliser"
+msgstr "スピーカー・アウト・エキリエ"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Freq"
+msgstr "フリーク"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Gain"
+msgstr "利益率"
+
+#: src/gui/dialogs/dlg_filter.cpp
+msgid "Q"
+msgstr "Q"
+
+#: src/gui/dialogs/dlg_filter.h src/gui/dialogs/freedv_reporter.cpp
+msgid "Filter"
+msgstr "フィルター"
+
+#: src/gui/dialogs/dlg_options.cpp
+#, c-format
+msgid "F%d"
+msgstr "F%dの"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Space"
+msgstr "スペース"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Tab"
+msgstr "ツイート"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enter"
+msgstr "エントリーフォーム"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Escape"
+msgstr "エスケープ"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Backspace"
+msgstr "バックスペース"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Delete"
+msgstr "削除"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Insert"
+msgstr "インサート"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Home"
+msgstr "ふるさと"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "End"
+msgstr "終了まで"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Page Up"
+msgstr "ページトップへ"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Page Down"
+msgstr "ページダウン"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Up"
+msgstr "新着情報"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Down"
+msgstr "ダウンダウン"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Left"
+msgstr "ふりがな"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Right"
+msgstr "ふるまい"
+
+#: src/gui/dialogs/dlg_options.cpp
+#, c-format
+msgid "Key(%d)"
+msgstr "キー(%d)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "RX Audio"
+msgstr "受信音声"
+
+msgid "Show all bands in Reporter."
+msgstr "Reporter にすべてのバンドを表示します。"
+
+#, c-format
+msgid "Filter Reporter to %s."
+msgstr "Reporter の表示を %s に絞り込みます。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "TX Audio"
+msgstr "送信音声"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Radio"
+msgstr "ラジオ"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Rig Control"
+msgstr "無線機制御"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Reporting"
+msgstr "レポート"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Voice Keyer"
+msgstr "ボイスキーヤー"
+
+#: src/gui/dialogs/dlg_options.cpp src/topFrame.cpp
+msgid "Display"
+msgstr "表示"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Modem"
+msgstr "モデム"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Debugging"
+msgstr "デバッグ"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Find a setting (CAT, ALC, UDP, QRZ...)"
+msgstr "設定(CAT、ALC、UDP、QRZ...)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Open result"
+msgstr "結果発表"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "No matching setting"
+msgstr "マッチング設定なし"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "VOX PTT Settings"
+msgstr "VOX PTTの設定"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Left Channel Vox Tone"
+msgstr "左チャンネルVoxトーン"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Hamlib Settings"
+msgstr "Hamlib 設定"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Enable CAT control via Hamlib"
+msgstr "HamlibによるCAT制御を有効にする"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Rig Model:"
+msgstr "装備モデル:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Serial Device (or hostname:port):"
+msgstr "シリアルデバイス(またはホスト名:ポート):"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Radio Address:"
+msgstr "ラジオアドレス:"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Serial Rate:"
+msgstr "シリアルレート:"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "PTT uses:"
+msgstr "PTT の使用:"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "PTT Serial Device:"
+msgstr "PTT の連続装置:"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "None"
+msgstr "ふりがな"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "CAT via Data port"
+msgstr "データポートを介してCAT"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Always assert RTS on the Hamlib serial port (e.g. to power a radio interface)"
+msgstr "Hamlib シリアルポートに RTS を常にアサート (例: ラジオ インターフェイスを出力する)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Force RTS"
+msgstr "フォースRTS"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Always assert DTR on the Hamlib serial port (e.g. to power a radio interface)"
+msgstr "Hamlib シリアルポートに DTR を常にアサート (例: ラジオ インターフェイスを出力する)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Force DTR"
+msgstr "力 DTR"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Serial Port Settings"
+msgstr "シリアルポート設定"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "PTT Port"
+msgstr "PTTの港"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Use Serial Port PTT"
+msgstr "シリアルポート PTT を使用する"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Serial Device:  "
+msgstr "シリアルデバイス:  "
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Use DTR"
+msgstr "DTR の使用"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Toggle DTR line for PTT"
+msgstr "PTT の DTR ラインをトグル"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Use RTS"
+msgstr "RTSの使用"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Toggle the RTS pin for PTT"
+msgstr "PTT 用の RTS ピンを切り替える"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "DTR = +V"
+msgstr "DTR = +Vの"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Set Polarity of the DTR line"
+msgstr "DTRラインの極性を設定します"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "RTS = +V"
+msgstr "RTS = +Vの"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Set Polarity of the RTS line"
+msgstr "RTSラインの極性を設定します"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "PTT In"
+msgstr "PTT で"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable PTT Input"
+msgstr "PTT 入力を有効にする"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "CTS = +V"
+msgstr "CTS = +Vの"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Set Polarity of the CTS line"
+msgstr "CTSラインの極性を設定します"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "OmniRig Settings"
+msgstr "OmniRig 設定"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable CAT control via OmniRig"
+msgstr "OmniRig による CAT 制御を有効にする"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Rig ID:"
+msgstr "装備ID:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Test PTT"
+msgstr "PTTをテストして下さい"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable Reporting"
+msgstr "レポートを有効にする"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Callsign:"
+msgstr "コールサイン:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Grid Square/Locator:"
+msgstr "格子正方形/ロケータ:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Manual Frequency Reporting"
+msgstr "手動周波数レポーティング"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Report to PSK Reporter"
+msgstr "PSKレポーターへの報告"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Report to FreeDV Reporter"
+msgstr "FreeDV Reporterのレポート"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable QSO Logging (UDP)"
+msgstr "QSO のロギングを有効にする (UDP)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"Sends confirmed contacts to Horizon LOG or another WSJT-X compatible logger. Use 127.0.0.1 "
+"and the matching listening port for a local logger."
+msgstr "Horizon LOG または WSJT-X 互換ロガーに確認された連絡先を送信します。 127.0.0.1 を使用して、ローカルロガーのマッチングリスニングポート。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "IP Address:"
+msgstr "IPアドレス:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Port:"
+msgstr "港:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable UDP Broadcast"
+msgstr "UDPブロードキャストを有効にする"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"Broadcasts received callsign/frequency data as JSON UDP datagrams (e.g. to a multicast group"
+" or a local listener)."
+msgstr "放送は、JSON UDPのデータグラム(マルチキャストグループやローカルリスナーなど)としてコールサイン/周波数データを受信しました。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Stations Heard Log File:"
+msgstr "ステーション ヒード ログ ファイル:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Choose"
+msgstr "詳しくはこちら"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Hostname:"
+msgstr "ホスト名:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Secure Connection"
+msgstr "セキュアな接続"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Distances in km"
+msgstr "距離のkm"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Show cardinal directions"
+msgstr "枢機卿の方向を示す"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Force RX Only reporting"
+msgstr "強制 RX のみの報告"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Callsign List"
+msgstr "コールサインリスト"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Use UTC Time"
+msgstr "UTC の時間を使用して下さい"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "PTT Options"
+msgstr "PTTオプション"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable key for PTT:"
+msgstr "PTT のキーを有効にします。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "The key currently assigned to PTT."
+msgstr "現在、PTT に割り当てられたキー。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Change..."
+msgstr "変更..."
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Momentary PTT (hold key to transmit)"
+msgstr "モーメンタリーPTT(送信するキーを保持)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"When enabled, you must hold the PTT button or key to keep transmitting. Releasing it returns"
+" to receive."
+msgstr "有効にすると、送信し続けるためにPTTボタンまたはキーを保持する必要があります。 受信するために返します。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "TX/RX Delay (milliseconds): "
+msgstr "TX/RX 遅延(ミリ秒): "
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"The amount of time to wait between toggling PTT and stopping/starting TX audio in "
+"milliseconds."
+msgstr "PTTをトグルリングし、ミリ秒単位でTXオーディオをスタンピング/スターティングする時間。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable Time-Out Timer (TOT):"
+msgstr "タイムアウトタイマーを有効にします(TOT):"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"When enabled, FreeDV will automatically stop transmitting after the configured time period "
+"has elapsed."
+msgstr "有効にすると、設定された期間が経過した後にFreeDVは自動的に送信を停止します。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"The number of seconds FreeDV will transmit before automatically dropping back to receive."
+msgstr "秒数 FreeDV は、受信に自動的にドロップする前に送信されます。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "seconds"
+msgstr "秒単位"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Frequency/Mode Control Options"
+msgstr "周波数/モード制御オプション"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable frequency and mode changes"
+msgstr "周波数とモードの変更を有効にする"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable frequency changes only"
+msgstr "周波数変更を有効にするだけ"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "No frequency or mode changes"
+msgstr "周波数やモードの変更はありません"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Use USB instead of DIGU"
+msgstr "DIGUの代わりにUSBを使用する"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Save and restore the frequency on start and stop"
+msgstr "開始および停止の頻度を救い、元通りにして下さい"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"When checked, Start sets the radio to the frequency FreeDV last used, and Stop returns the "
+"radio to the frequency and mode it had before Start. When unchecked, FreeDV shows the "
+"radio's current frequency on Start and leaves the radio where it is on Stop."
+msgstr ""
+"チェックすると、使用頻度のFreeDVにラジオをセットし、[スタート]の前に持っていた周波数とモードに戻します。 "
+"チェックを外すと、FreeDVは起動時に無線の現在の周波数を表示し、ストップにあるラジオを離れます。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Frequency entry in kHz"
+msgstr "kHzの周波数入力"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Predefined Frequencies"
+msgstr "既定の頻度"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Add"
+msgstr "追加する"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Remove"
+msgstr "削除する"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enter frequency (kHz):"
+msgstr "頻度(kHz)を入れて下さい:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enter frequency (MHz):"
+msgstr "頻度(MHz)を入れて下さい:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Waterfall Style"
+msgstr "滝のスタイル"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Multicolor"
+msgstr "マルチカラー"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Black && White"
+msgstr "ブラック&ホワイト"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Blue Tint"
+msgstr "青の色合い"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "FreeDV Reporter colors"
+msgstr "FreeDV Reporter 色"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "TX Stations:"
+msgstr "TX の場所:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Background"
+msgstr "プロフィール"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Foreground"
+msgstr "フォアグラウンド"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "RX Stations:"
+msgstr "RXの場所:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Message updates:"
+msgstr "メッセージの更新:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Plot settings"
+msgstr "Plot の設定"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Average spectrum plot across"
+msgstr "平均スペクトルプロット"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "sample(s)"
+msgstr "サンプル()"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Input To Computer From Radio:"
+msgstr "ラジオからコンピュータに入力:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Test"
+msgstr "試験結果"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Selected:"
+msgstr "選択された:"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Output From Computer To Speaker/Headphones:"
+msgstr "コンピュータからスピーカー/ヘッドフォンへの出力:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Refresh Device List"
+msgstr "デバイスリストをリフレッシュ"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Receive only (I will not be transmitting)"
+msgstr "受信のみ(送信しない)"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Input From Microphone To Computer:"
+msgstr "マイクロフォンからコンピュータに入力して下さい:"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Output From Computer To Radio:"
+msgstr "ラジオへのコンピュータからの出力:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "File location: "
+msgstr "ファイルの場所: "
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Path to Voice Keyer audio files"
+msgstr "音声キーパーオーディオファイルへのパス"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Rx Pause:"
+msgstr "Rx のヒューズ:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "How long to wait in Rx mode before repeat"
+msgstr "繰り返す前にRxモードで待ち時間"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Repeats:"
+msgstr "リピート:"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Quick Record"
+msgstr "クイックレコード"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Location to save raw recordings: "
+msgstr "生の録音を保存するための場所: "
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"Location which to save raw recordings started via the Record button in the main window."
+msgstr "メインウィンドウのレコードボタンから生の録音を保存するための場所。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Location to save decoded recordings: "
+msgstr "解読された録音を保存するための場所: "
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid ""
+"Location which to save decoded recordings started via the Record button in the main window."
+msgstr "メインウィンドウのレコードボタンからデコードされた録音を保存するための場所。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Modem Options"
+msgstr "モデムオプション"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Start Automatically on Launch"
+msgstr "起動時に自動起動"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Half/Full Duplex Operation"
+msgstr "半分/完全な二重操作"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Half Duplex"
+msgstr "ハーフデュープレックス"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Modem Statistics"
+msgstr "モデム統計"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Show Decode Stats"
+msgstr "Decode ステータスを表示"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Time before resetting stats (in seconds):"
+msgstr "ステータスをリセットする前に時間(秒単位):"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Debug: Windows"
+msgstr "デバッグ: Windows"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Show Console"
+msgstr "コンソールを表示する"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Debug: FIFO and Under/Over Flow Counters"
+msgstr "デバッグ: FIFOとアンダー/オーバーフローカウンター"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Fifo Size (ms):"
+msgstr "Fifoのサイズ(ms):"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Reset"
+msgstr "リセット"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Debug: Application Options"
+msgstr "デバッグ: アプリケーションオプション"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Verbose"
+msgstr "Verbose(バーボーズ)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enable Experimental Features"
+msgstr "実験機能を有効にする"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Simulated Interference Tone"
+msgstr "模倣された干渉の調子"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Tone"
+msgstr "トーン"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Freq (Hz):"
+msgstr "頻度(Hz):"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Amplitude (pk): "
+msgstr "広さ(pk): "
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Enter a UDP address and a port from 1 to 65535 for QSO logging."
+msgstr "QSOロギング用にUDPアドレスとポートを1〜65535に入力します。"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/log_entry.cpp
+msgid "QSO Logging"
+msgstr "交信記録"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Voice Keyer file location"
+msgstr "音声キーパーファイルの場所"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Choose Quick Record save location"
+msgstr "クイックレコード保存場所を選択してください"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Choose CSV log file location"
+msgstr "CSV ログ ファイルの場所を選択してください"
+
+#: src/gui/dialogs/dlg_options.cpp src/ongui.cpp src/playrec.cpp src/voicekeyer.cpp
+msgid "All files (*.*)"
+msgstr "全てのファイル (*.*)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "CSV files (*.csv)"
+msgstr "CSVファイル(*.csv)"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Press any key..."
+msgstr "任意のキーを押す..."
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp src/main.cpp
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Testing of tone based PTT not supported; try PTT after pressing Start on main window"
+msgstr "トーンベースのPTTのテストはサポートされていません。 メインウィンドウで開始を押した後、PTTを試してください"
+
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/log_entry.cpp src/main.cpp src/ongui.cpp
+#: src/util.cpp
+msgid "Error"
+msgstr "エラー"
+
+#. TRANSLATORS: %s is the error message returned by Hamlib.
+#: src/gui/dialogs/dlg_options.cpp
+#, c-format
+msgid ""
+"Couldn't connect to Radio with Hamlib (%s). Make sure the Hamlib serial Device, Rate, and "
+"Params match your radio"
+msgstr "Hamlib(%s)でラジオに接続できません。 お使いのラジオにハムブのシリアルデバイス、レート、パラムがマッチしていることを確認してください。"
+
+#. TRANSLATORS: The first %s is the serial port and the second is the error message returned
+#. by the operating system.
+#: src/gui/dialogs/dlg_options.cpp
+#, c-format
+msgid ""
+"Couldn't open serial port %s (%s). This is likely due to not having permission to access the"
+" chosen port."
+msgstr "シリアルポート %s (%s) を開くことができません。これは、選択したポートにアクセスする権限がないためです。"
+
+#. TRANSLATORS: %s is the error message returned by OmniRig.
+#: src/gui/dialogs/dlg_options.cpp
+#, c-format
+msgid ""
+"Couldn't connect to Radio with OmniRig (%s). Make sure the rig ID and OmniRig configuration "
+"is correct."
+msgstr "OmniRig (%s) でラジオに接続できません。リグ ID と OmniRig の設定が正しいことを確認してください。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Device"
+msgstr "デバイス"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "API"
+msgstr "API"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Default Sample Rate"
+msgstr "デフォルトサンプルレート"
+
+#. TRANSLATORS: Shown in the audio device lists to indicate that no device is selected.
+#: src/gui/dialogs/dlg_options.cpp src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "none"
+msgstr "なし なし"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Audio Test"
+msgstr "可聴周波テスト"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Please select an audio output device first."
+msgstr "音声出力デバイスを最初に選択してください。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Playing"
+msgstr "プレイング"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Please select an audio input device first."
+msgstr "音声入力デバイスを最初に選択してください。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "Recording"
+msgstr "レコーディング"
+
+#: src/gui/dialogs/dlg_options.h src/topFrame.cpp
+msgid "Settings"
+msgstr "設定"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "FreeDV Setup Wizard"
+msgstr "FreeDV セットアップウィザード"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "< Previous"
+msgstr "< 前へ>"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Next >"
+msgstr "次へ >"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Finish"
+msgstr "フィニッシュ"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Step 1 of 4: Receive Audio"
+msgstr "ステップ1の4:オーディオを受け取る"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Select the audio devices used for receiving transmissions."
+msgstr "送信を受信するために使用されるオーディオデバイスを選択します。"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Import From Another Program"
+msgstr "別のプログラムからのインポート"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid ""
+"Copy radio audio devices, rig control and callsign/grid square settings\n"
+"from another program installed on this computer."
+msgstr ""
+"ラジオオーディオ機器のコピー、リグコントロール、コールサイン/グリッド四角の設定\n"
+"このコンピュータにインストールされた別のプログラムから。"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Import"
+msgstr "インポート"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Step 2 of 4: Transmit Audio"
+msgstr "ステップ2の4:オーディオを送信します"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid ""
+"Select the audio devices used for transmitting. Skip if you\n"
+"only want to receive."
+msgstr ""
+"送信に使用するオーディオデバイスを選択します。 スキップする\n"
+"受けたいだけ。"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Step 3 of 4: Radio Control"
+msgstr "ステップ 3 の 4: 無線制御"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid ""
+"Configure PTT (Push-To-Talk) control for your radio.\n"
+"Leave all options unchecked if you do not need PTT control."
+msgstr ""
+"設定 PTT (Push-To-Talk) はラジオのコントロールです。\n"
+"必要ない場合は、すべてのオプションがチェックされていないままに PTT 制御。"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "CAT Control via Hamlib"
+msgstr "HamlibによるCATコントロール"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Serial Device:"
+msgstr "シリアルデバイス:"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Serial Port PTT"
+msgstr "シリアルポート PTT"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Enable serial port PTT"
+msgstr "シリアルポートを有効にする PTT"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Control Device:"
+msgstr "制御装置:"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Signal:"
+msgstr "信号:"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Inverted"
+msgstr "逆に"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "OmniRig"
+msgstr "オムニリグ"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Enable OmniRig"
+msgstr "OmniRigを有効にする"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Rig:"
+msgstr "装備:"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Rig 1"
+msgstr "リグ 1"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Rig 2"
+msgstr "リグ2"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Step 4 of 4: Reporting"
+msgstr "ステップ4:レポート"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid ""
+"Optionally report your station to FreeDV Reporter and PSK Reporter.\n"
+"A valid callsign and grid square are required."
+msgstr ""
+"任意にあなたの場所をに報告して下さい FreeDV レポーターと PSK Reporter.\n"
+"有効なコールサインとグリッドの正方形が必要です。"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Enable station reporting"
+msgstr "ステーションレポートを有効にする"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Grid Square:"
+msgstr "格子正方形:"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "radio audio devices"
+msgstr "ラジオオーディオ機器"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "radio audio devices (not currently connected)"
+msgstr "無線オーディオ機器(現在接続されていない)"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+#, c-format
+msgid "Hamlib rig control (%s)"
+msgstr "Hamlib rig 制御 (%s)"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+#, c-format
+msgid "OmniRig rig control (%s)"
+msgstr "OmniRigの装備制御(%s)"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+#, c-format
+msgid "serial port PTT (%s)"
+msgstr "シリアルポート PTT (%s)"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+#, c-format
+msgid "rig control (%s is not supported by FreeDV)"
+msgstr "リグ制御 (%s は FreeDV ではサポートされていません)"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "callsign"
+msgstr "コールサイン"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "grid square"
+msgstr "グリッド スクエア"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "reporting enabled"
+msgstr "レポートが有効"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid ", "
+msgstr ", , "
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+#, c-format
+msgid "No usable settings were found in %s."
+msgstr "%s で使用可能な設定が見つかりませんでした。"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+#, c-format
+msgid "Imported: %s."
+msgstr "インポート: %s."
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+#, c-format
+msgid "Not imported: %s."
+msgstr "輸入しないで下さい:%s。"
+
+#: src/gui/dialogs/dlg_setup_wizard.cpp
+msgid "Review each page before clicking Finish."
+msgstr "完了をクリックする前に各ページをお読みください。"
+
+#: src/gui/dialogs/freedv_reporter.cpp src/topFrame.cpp
+msgid "Callsign"
+msgstr "コールサイン"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Locator"
+msgstr "ロケーター"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "km"
+msgstr "マイル マイル"
+
+#. TRANSLATORS: Abbreviation of "Heading".
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Hdg"
+msgstr "方位"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Version"
+msgstr "バージョン"
+
+#: src/gui/dialogs/freedv_reporter.cpp src/topFrame.cpp
+msgid "Mode"
+msgstr "モード"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Status"
+msgstr "状態"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Msg"
+msgstr "メッセージ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Last TX"
+msgstr "最終送信"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "RX Call"
+msgstr "受信局"
+
+#: src/gui/dialogs/freedv_reporter.cpp src/main.cpp src/ongui.cpp src/topFrame.cpp
+msgid "SNR"
+msgstr "SNRの特長"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Last Update"
+msgstr "最終更新"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Columns"
+msgstr "表示列"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "MODEM"
+msgstr "モデム"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Voice + image"
+msgstr "音声+画像"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Select a FreeDV mode. Stop the modem before changing modes."
+msgstr "FreeDV モードを選択します。モードを変更する前にモデムを停止します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Stop the modem to change modes"
+msgstr "モデムを停止してモードを変更する"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Voice + image (NBeeTV)"
+msgstr "音声＋画像 (NBeeTV)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Map"
+msgstr "地図"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Show or hide the station map."
+msgstr "駅の地図を表示または非表示にします。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Request QSY"
+msgstr "QSY を依頼"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Asks selected user to switch to your frequency."
+msgstr "選択したユーザーに頻度に切り替えるように依頼します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Website"
+msgstr "ウェブサイト"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Opens FreeDV Reporter in your Web browser."
+msgstr "お使いのWebブラウザでFreeDV Reporterを開きます。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "All"
+msgstr "全て すべて"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "160 m"
+msgstr "160m2"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "80 m"
+msgstr "80m2"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "60 m"
+msgstr "60メートル"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "40 m"
+msgstr "40mの"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "30 m"
+msgstr "30メートル"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "20 m"
+msgstr "20メートル"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "17 m"
+msgstr "17m2"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "15 m"
+msgstr "15メートル"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "12 m"
+msgstr "12mの"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "10 m"
+msgstr "10mの"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid ">= 6 m"
+msgstr ">= 6メートル"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Other"
+msgstr "その他:"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Band:"
+msgstr "バンド："
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Track:"
+msgstr "追従："
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Filters FreeDV Reporter list based on radio's current frequency or band."
+msgstr "ラジオの現在の周波数またはバンドに基づいてFreeDVレポーターリストをフィルタリングします。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "band"
+msgstr "バンド"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "freq."
+msgstr "周波数"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Idle Off"
+msgstr "アイドルオフ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Message:"
+msgstr "メッセージ："
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Send"
+msgstr "送信"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Sends message to FreeDV Reporter. Right-click for additional options."
+msgstr "FreeDV Reporter にメッセージを送信します。追加のオプションを右クリックします。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Clear"
+msgstr "クリア"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Clears message from FreeDV Reporter. Right-click for additional options."
+msgstr "FreeDV Reporter からメッセージを消去します。追加のオプションを右クリックします。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Compact columns"
+msgstr "コンパクトコラム"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Distance"
+msgstr "アクセス"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Heading"
+msgstr "見出し"
+
+#: src/gui/dialogs/freedv_reporter.cpp src/topFrame.cpp
+msgid "Frequency"
+msgstr "頻度:"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "TX Mode"
+msgstr "TXモード"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "User Message"
+msgstr "ユーザーメッセージ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Last TX Date"
+msgstr "最後の TX 日"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Last RX Callsign"
+msgstr "最後の RX コールサイン"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Idle more than (minutes)..."
+msgstr "アイドル以上(分)..."
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Disabled"
+msgstr "バリアフリー"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Custom..."
+msgstr "カスタム..."
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Remove the band and tracking filter."
+msgstr "バンドおよび追跡フィルターを取除いて下さい。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "TX only"
+msgstr "送信局のみ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Show transmitting stations only. Click again to clear."
+msgstr "送信ステーションのみを表示する。 もう一度クリックしてクリアします。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Call"
+msgstr "コールセンター"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Message"
+msgstr "新着情報"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "RX call"
+msgstr "RX コール"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Click to remove this filter."
+msgstr "このフィルターを削除するためにクリックします。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Transmitting stations in the current filter."
+msgstr "現在のフィルターの送信場所。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Text over radio"
+msgstr "ラジオ上のテキスト"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Send text"
+msgstr "テキストを送信"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Send during this over, or hold for your next PTT transmission."
+msgstr "送信中、または次のPTT送信を保ちましょう。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Received text will appear here"
+msgstr "受信したテキストがここに表示されます"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Text history"
+msgstr "テキスト履歴"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Received radio text"
+msgstr "ラジオテキストを受信"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Use up to 32 characters without accents."
+msgstr "アクセントなしで最大32文字までご使用ください。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "A message is already queued."
+msgstr "メッセージは既にキューに入れられます。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Start the modem in a transmit-capable configuration."
+msgstr "送信可能設定でモデムを起動します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Type up to 32 characters and press Enter or Send text."
+msgstr "32文字まで入力し、テキストの入力または送信を押します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Waiting to transmit"
+msgstr "送信を待ち受ける"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Sending text..."
+msgstr "テキストを送信する..."
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Text sent"
+msgstr "テキスト送信"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Text interrupted"
+msgstr "テキスト割込み"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "On air"
+msgstr "空気の上"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Station map"
+msgstr "局の地図"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Turquoise: receiving. Orange: transmitting. Gold outline: selected station."
+msgstr "ターコイズ: 受信。 オレンジ: 送信。 金輪郭: 選択された場所。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Map Options"
+msgstr "地図の設定"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "World View"
+msgstr "世界地図"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Stations"
+msgstr "全局"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Route + Region"
+msgstr "経路と周辺"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Choose all stations or a route with a separate zoom on the selected station."
+msgstr "選択した場所の別のズームですべての場所またはルートを選択します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Recenter"
+msgstr "再中央表示"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Route map"
+msgstr "交信経路"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Station region"
+msgstr "相手局周辺"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Selected station"
+msgstr "選択した局"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "The route uses your locator and the selected station's locator."
+msgstr "ルートは、あなたのロケータと選択したステーションのロケータを使用します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Geographic grid"
+msgstr "地理グリッド"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Country borders"
+msgstr "カントリーボーダー"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Callsign labels"
+msgstr "コールサインラベル"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Transmitting stations only"
+msgstr "送信ステーションのみ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Light offline map"
+msgstr "オフラインのライトマップ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Detailed map (OpenFreeMap)"
+msgstr "詳しい地図(OpenFreeMap)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Received photo"
+msgstr "受信画像"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Photo to send"
+msgstr "送信画像"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Waiting for a photo"
+msgstr "写真の待ち合わせ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Choose a JPG or PNG"
+msgstr "JPGまたはPNGを選択"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Selected photo. Use Preview to see its encoded resolution."
+msgstr "選択した写真。プレビューを使用して、エンコードされた解像度を確認します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Save photo"
+msgstr "画像を保存"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Choose photo"
+msgstr "画像を選択"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Send photo"
+msgstr "画像を送信"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid ""
+"During a QSO, add the photo to this transmission. In RX, send a photo-only transmission."
+msgstr "QSO中に、この伝送に写真を追加してください。 RXでは、写真のみの伝送を送信します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "High quality (192 x 144)"
+msgstr "高品質 (192 x 144)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Fast (96 x 72)"
+msgstr "速い(96 x 72)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Max detail (288 x 216)"
+msgstr "最高の細部(288 x 216)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Time on air: about 18 seconds in Max detail, 5 in High quality and 2 in Fast."
+msgstr "空気の時:最高細部のおよそ18秒、5は良質および速いの2で。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Choose a photo"
+msgstr "写真を選ぶ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Preview"
+msgstr "プレビュー"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Decode a local copy of the photo at the selected radio quality."
+msgstr "選択したラジオ品質で写真のローカルコピーをデコードします。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "NBeeTV preview"
+msgstr "NBeeTVプレビュー"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "The encoded photo could not be previewed."
+msgstr "刻印された写真はプレビューできませんでした。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "NBeeTV encoded preview"
+msgstr "NBeeTVはプレビューをエンコードしました"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+#, c-format
+msgid "%d x %d pixels  |  %.1f seconds of photo signal"
+msgstr "%d x %d ピクセル | %.1f 秒 写真信号"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Choose a photo to send"
+msgstr "送信する写真を選択してください"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Images"
+msgstr "画像"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "The selected picture could not be opened."
+msgstr "選択した画像は開くことができませんでした。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Set your callsign in Settings before sending a photo."
+msgstr "コールサインを [設定] に設定して、写真を送信してください。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "The selected picture could not be encoded."
+msgstr "選択した画像はエンコードできませんでした。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "The photo transmission could not be started."
+msgstr "写真送信は開始できませんでした。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Save received photo"
+msgstr "受信した写真を保存"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "PNG image"
+msgstr "PNG画像"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "The received photo could not be saved."
+msgstr "受信した写真は保存できませんでした。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Choose a photo before sending."
+msgstr "送信前に写真を選択します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "A photo is already being transmitted."
+msgstr "すでに写真が送信されています。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Use Preview to see the photo at radio quality."
+msgstr "プレビューを使用して、ラジオの品質で写真を見ることができます。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+#, c-format
+msgid "Sending photo  %d%%"
+msgstr "%d%% の送信"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Photo sent"
+msgstr "送信された写真"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Photo interrupted"
+msgstr "中断される写真"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Start the modem to send"
+msgstr "モデムを起動して送信する"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Ready to send"
+msgstr "送信する準備"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+#, c-format
+msgid "%d x %d"
+msgstr "%d x %d"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+#, c-format
+msgid "  |  %d/%d groups"
+msgstr "  | %d/%d グループ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Send and save message"
+msgstr "メッセージの送信と保存"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Only save message"
+msgstr "メッセージを保存するだけ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Remove selected from list"
+msgstr "リストから選択した削除"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Clear all messages from list"
+msgstr "リストからすべてのメッセージをクリアする"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Edit message"
+msgstr "メッセージの編集"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Delete message"
+msgstr "メッセージの削除"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Add new message"
+msgstr "新しいメッセージを追加する"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Copy message"
+msgstr "メッセージのコピー"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Lookup via QRZ"
+msgstr "QRZで探す"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Lookup via HamQTH"
+msgstr "HamQTHによるルックアップ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Lookup via HamCall"
+msgstr "ハムコールによるルックアップ"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Miles"
+msgstr "マイル"
+
+#. TRANSLATORS: Abbreviation of "Direction".
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Dir"
+msgstr "ディール"
+
+#. TRANSLATORS: %d is a number of minutes.
+#: src/gui/dialogs/freedv_reporter.cpp
+#, c-format
+msgid "Idle %d"
+msgstr "アイドル%d"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Enter number of minutes: "
+msgstr "分数を入力してください。 "
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Max Idle Time"
+msgstr "最高の Idle の時間"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Show"
+msgstr "展示会情報"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+#, c-format
+msgid "QSY request sent to %s"
+msgstr "%s に送られる QSY 要求"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Tuning requires connected CAT with frequency changes enabled and the radio in RX."
+msgstr "調整には、接続されたCATが周波数変化とRXのラジオが使用可能である必要があります。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid ">= (Greater or equal to)"
+msgstr ">= (より大きいか等しい)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid ">  (Greater than)"
+msgstr "> (より大きい)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "=  (Equal to)"
+msgstr "= (に等しい)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "!= (Not equal to)"
+msgstr "!=(等しくない)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "<  (Less than)"
+msgstr "< (より少し)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "<= (Less or equal to)"
+msgstr "<=(ストレスや等しい)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Enter value for column filter:"
+msgstr "カラムフィルタの値を入力:"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Set Column Filter"
+msgstr "カラムフィルタの設定"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Clear Column Filter"
+msgstr "明確なコラム フィルター"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Edit Message"
+msgstr "メッセージの編集"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Edit the saved message:"
+msgstr "保存されたメッセージの編集:"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Add Message"
+msgstr "メッセージの追加"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Enter new message:"
+msgstr "新しいメッセージを入力してください。"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Log Entry"
+msgstr "交信情報"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Your Call:"
+msgstr "自局のコールサイン："
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Your Locator:"
+msgstr "自局のロケーター："
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Time (UTC):"
+msgstr "時刻 (UTC)："
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "DX Call:"
+msgstr "相手局のコールサイン："
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "DX Locator:"
+msgstr "相手局のロケーター："
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Frequency (Hz):"
+msgstr "頻度(Hz):"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Report sent (dB)"
+msgstr "送信したレポート (dB)"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "SNR measured by Horizon while receiving this station."
+msgstr "この駅を受け取りながらホライゾンで測定したSNR。"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Report received (dB)"
+msgstr "受け取ったレポート (dB)"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "SNR reported by this station when it received you."
+msgstr "受取時にこの駅で報告したSNR。"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Name:"
+msgstr "名前："
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Filled from the QRZ station card when the callsign matches."
+msgstr "コールサインが一致したときにQRZの駅カードから記入します。"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Comments:"
+msgstr "コメント："
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Leave a report blank when its SNR is unavailable."
+msgstr "SNR を取得できない場合はレポート欄を空欄にしてください。"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Frequency (kHz):"
+msgstr "頻度(kHz):"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Frequency (MHz):"
+msgstr "頻度(MHz):"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "SNR unavailable"
+msgstr "SNR 取得不可"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "QSO"
+msgstr "QSO"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Frequency and DX Call must be filled in in order to log the contact."
+msgstr "頻度およびDXの電話は接触をログにするために満たされなければなりません。"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Enter a valid positive radio frequency."
+msgstr "有効な正の無線周波数を入力してください。"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Enter a whole number in dB for each report, or leave it blank."
+msgstr "各レポートのdBで全数を入力するか、空白のままにしてください。"
+
+#: src/gui/dialogs/log_entry.cpp
+msgid "Enable QSO logging and set its UDP destination in Settings."
+msgstr "QSOのロギングを有効にし、設定でUDPの宛先を設定します。"
+
+#: src/gui/dialogs/log_entry.cpp
+#, c-format
+msgid "Could not send the QSO to %s:%d. %s"
+msgstr "%s:%d. %s に QSO を送信できません。"
+
+#: src/gui/dialogs/log_entry.h
+msgid "Confirm Log Entry"
+msgstr "交信記録を確認"
+
+#: src/gui/dialogs/monitor_volume_adj.cpp
+msgid "Monitor volume (dB)"
+msgstr "モニターの容積(dB)"
+
+#: src/gui/dialogs/tot_warning.cpp
+msgid "Time-Out Timer Warning"
+msgstr "タイムアウトタイマー警告"
+
+#: src/gui/dialogs/tot_warning.cpp
+msgid "Transmit time-out is imminent!"
+msgstr "タイムアウトが差し迫っています!"
+
+#: src/gui/dialogs/tot_warning.cpp
+msgid "Reset Timer"
+msgstr "リセットタイマー"
+
+#: src/gui/dialogs/tot_warning.cpp
+msgid "Resets the Time-Out Timer to extend transmission."
+msgstr "送信を延長するためにタイムアウトタイマーをリセットします。"
+
+#: src/gui/dialogs/tot_warning.cpp
+#, c-format
+msgid "%d second remaining"
+msgid_plural "%d seconds remaining"
+msgstr[0] "%d 秒 残り"
+msgstr[1] ""
+
+#: src/gui/util/GridSquare.cpp
+msgid "ENE"
+msgstr "エヌン"
+
+#: src/gui/util/GridSquare.cpp
+msgid "N"
+msgstr "N"
+
+#: src/gui/util/GridSquare.cpp
+msgid "NE"
+msgstr "ニー"
+
+#: src/gui/util/GridSquare.cpp
+msgid "NNE"
+msgstr "ネンヌ"
+
+#: src/gui/util/GridSquare.cpp
+msgid "E"
+msgstr "Eメール"
+
+#: src/gui/util/GridSquare.cpp
+msgid "ESE"
+msgstr "ESEについて"
+
+#: src/gui/util/GridSquare.cpp
+msgid "SE"
+msgstr "ツイート"
+
+#: src/gui/util/GridSquare.cpp
+msgid "SSE"
+msgstr "ツイート"
+
+#: src/gui/util/GridSquare.cpp
+msgid "S"
+msgstr "エスプレッソ"
+
+#: src/gui/util/GridSquare.cpp
+msgid "SSW"
+msgstr "SSWの特長"
+
+#: src/gui/util/GridSquare.cpp
+msgid "SW"
+msgstr "スワッピング"
+
+#: src/gui/util/GridSquare.cpp
+msgid "WSW"
+msgstr "WSWの特長"
+
+#: src/gui/util/GridSquare.cpp
+msgid "NNW"
+msgstr "NNWの特長"
+
+#: src/gui/util/GridSquare.cpp
+msgid "NW"
+msgstr "NWの特長"
+
+#: src/gui/util/GridSquare.cpp
+msgid "W"
+msgstr "ワクワク"
+
+#: src/gui/util/GridSquare.cpp
+msgid "WNW"
+msgstr "WNWの特長"
+
+#: src/main.cpp
+msgid "Use different configuration file instead of the default."
+msgstr "デフォルトではなく、異なる設定ファイルを使用します。"
+
+#: src/main.cpp
+msgid "Application Expired"
+msgstr "アプリケーション 期限切れ"
+
+#: src/main.cpp
+msgid "This version of FreeDV has expired. Please download a new version from freedv.org."
+msgstr "FreeDV のこのバージョンは期限切れです。 Freedv.org から新しいバージョンをダウンロードしてください。"
+
+#: src/main.cpp
+msgid "Startup import disabled"
+msgstr "スタートアップのインポート 無効"
+
+#: src/main.cpp
+msgid "Startup import enabled"
+msgstr "スタートアップのインポートが有効"
+
+#: src/main.cpp
+#, c-format
+msgid ""
+"\n"
+"UDP imported from Horizon LOG   127.0.0.1:%d"
+msgstr ""
+"\n"
+"Horizon LOG 127.0.0.1から輸入されるUDP:%d"
+
+#: src/main.cpp
+msgid ""
+"\n"
+"Local UDP listener detected"
+msgstr ""
+"\n"
+"ローカルUDPのリスナーは検出しました"
+
+#: src/main.cpp
+msgid ""
+"\n"
+"No local UDP listener detected"
+msgstr ""
+"\n"
+"ローカルUDPのリスナーが検出されない"
+
+#: src/main.cpp
+msgid ""
+"\n"
+"Could not check the local UDP listener"
+msgstr ""
+"\n"
+"ローカルUDPのリスナーは確認できませんでした"
+
+#: src/main.cpp
+msgid ""
+"\n"
+"No active UDP settings imported from Horizon LOG"
+msgstr ""
+"\n"
+"Horizon LOGからインポートされたアクティブUDP設定なし"
+
+#: src/main.cpp
+msgid ""
+"\n"
+"No shared CAT endpoint imported"
+msgstr ""
+"\n"
+"輸入される共有CATのエンドポイント無し"
+
+#: src/main.cpp
+msgid "Shared CAT endpoint"
+msgstr "共有CATエンドポイント"
+
+#: src/main.cpp
+msgid ""
+"\n"
+"CAT connected"
+msgstr ""
+"\n"
+"CAT 接続"
+
+#: src/main.cpp
+msgid ""
+"\n"
+"CAT currently disconnected"
+msgstr ""
+"\n"
+"CAT 現在切断"
+
+#: src/main.cpp
+msgid "Rig model"
+msgstr "リグモデル"
+
+#: src/main.cpp
+msgid "Serial device"
+msgstr "シリアルデバイス"
+
+#: src/main.cpp
+msgid "Horizon LOG link"
+msgstr "Horizon LOGリンク"
+
+#: src/main.cpp
+msgid "Single view"
+msgstr "単一表示"
+
+#: src/main.cpp
+#, c-format
+msgid "Waterfall + %s"
+msgstr "ウォーターフォール ＋ %s"
+
+#: src/main.cpp src/ongui.cpp
+msgid "Radio Freq. (kHz)"
+msgstr "無線周波数(kHz)"
+
+#: src/main.cpp src/ongui.cpp
+msgid "kHz"
+msgstr "kHzの"
+
+#: src/main.cpp src/ongui.cpp src/topFrame.cpp
+msgid "Radio Freq. (MHz)"
+msgstr "無線機の周波数 (MHz)"
+
+#: src/main.cpp src/ongui.cpp
+msgid "MHz"
+msgstr "MHzの"
+
+#. TRANSLATORS: %s is the name of the FreeDV mode (e.g. RADEV1, 700D).
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "Mode: %s"
+msgstr "モード: %s"
+
+#. TRANSLATORS: Shown in the Sync box on the main window.
+#. TRANSLATORS: "unk" = unknown. The labels in the Stats box are abbreviated to save space.
+#: src/main.cpp
+msgid "Bits: unk"
+msgstr "ビット: unk"
+
+#: src/main.cpp
+msgid "Errs: unk"
+msgstr "アーサー: パンク"
+
+#: src/main.cpp
+msgid "BER: unk"
+msgstr "BER: パンク"
+
+#: src/main.cpp
+msgid "FrqOff: unk"
+msgstr "FrqOff: パンク"
+
+#: src/main.cpp
+msgid "Sync: unk"
+msgstr "同期:アンク"
+
+#: src/main.cpp
+msgid "Var: unk"
+msgstr "ヴァル: パンク"
+
+#: src/main.cpp
+msgid "ClkOff: unk"
+msgstr "クルクオフ:アンク"
+
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "Bits: %d"
+msgstr "ビット: %d"
+
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "Errs: %d"
+msgstr "アーサー: %d"
+
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "BER: %4.3f"
+msgstr "月: %4.3f"
+
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "Resyncs: %d"
+msgstr "再同期: %d"
+
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "FrqOff: %3.1f"
+msgstr "周波数偏差: %3.1f"
+
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "Sync: %3.2f"
+msgstr "同期:%3.2f"
+
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "Var: %4.1f"
+msgstr "ヴァル: %4.1f"
+
+#: src/main.cpp src/topFrame.cpp
+#, c-format
+msgid "ClkOff: %+-d"
+msgstr "クロック偏差: %+-d"
+
+#: src/main.cpp src/ongui.cpp
+#, c-format
+msgid " [Expires %s]"
+msgstr " [有効期限 %s]"
+
+#: src/main.cpp
+msgid "&Restore defaults"
+msgstr "デフォルトを復元する (&R)"
+
+#: src/main.cpp
+msgid "Delete config file/keys and restore defaults"
+msgstr "設定ファイル/キーを削除し、デフォルトを復元"
+
+#: src/main.cpp
+msgid "Double click to tune, middle click to re-center"
+msgstr "ダブルクリックしてチューン、ミドルクリックして再センターへ"
+
+#: src/main.cpp
+msgid "Waterfall"
+msgstr "ウォーターフォール"
+
+#: src/main.cpp
+msgid "Spectrum"
+msgstr "スペクトラム"
+
+#: src/main.cpp
+msgid "Frm Radio"
+msgstr "無線機入力"
+
+#: src/main.cpp
+msgid "Frm Mic"
+msgstr "マイク入力"
+
+#: src/main.cpp
+msgid "Frm Decoder"
+msgstr "復調音声"
+
+#: src/main.cpp
+msgid "AGC dB"
+msgstr "AGC dBの"
+
+#: src/main.cpp src/topFrame.cpp
+msgid "CAT unavailable"
+msgstr "CAT 未接続"
+
+#: src/main.cpp
+#, c-format
+msgid "%d Hz"
+msgstr "%d の Hz"
+
+#: src/main.cpp src/topFrame.cpp
+msgid "Modem stopped"
+msgstr "モデム停止中"
+
+#: src/main.cpp
+msgid "Transmitting"
+msgstr "トランスミット"
+
+#: src/main.cpp
+msgid "Analog RX"
+msgstr "アナログ RX"
+
+#: src/main.cpp
+msgid "Voice decoded"
+msgstr "音声デコード"
+
+#: src/main.cpp
+msgid "Reporter TX  |  Searching"
+msgstr "レポーターTX | サーチ"
+
+#: src/main.cpp
+msgid "Searching for signal"
+msgstr "信号を検索中"
+
+#: src/main.cpp src/topFrame.cpp
+msgid "Stopped"
+msgstr "停止中"
+
+#: src/main.cpp
+msgid "RX Analog"
+msgstr "RX アナログ"
+
+#: src/main.cpp
+msgid "No sync"
+msgstr "同期なし"
+
+#: src/main.cpp
+msgid "Synchronized"
+msgstr "同期済み"
+
+#: src/main.cpp
+msgid "Callsign decoded from the received radio signal."
+msgstr "受信した無線信号からデコードされたコールサイン。"
+
+#: src/main.cpp
+msgid "FreeDV Reporter indicates this station is transmitting on the tuned frequency."
+msgstr "FreeDV Reporterは、このステーションが調整された周波数で送信されることを示します。"
+
+#: src/main.cpp src/topFrame.cpp
+msgid "Frequency unknown"
+msgstr "周波数不明"
+
+#: src/main.cpp
+msgid "Analog"
+msgstr "アナログ"
+
+#: src/main.cpp
+msgid "Review the contact before logging."
+msgstr "ログイン前の連絡先を確認します。"
+
+#: src/main.cpp
+msgid "Enable QSO logging in Settings / Reporting and select or enter the contact."
+msgstr "設定/レポーティングでQSOロギングを有効にし、連絡先を選択または入力します。"
+
+#: src/main.cpp
+msgid "A/B"
+msgstr "A/B"
+
+#: src/main.cpp src/voicekeyer.cpp
+msgid "Start Voice Keyer"
+msgstr "ボイスキーヤー開始"
+
+#: src/main.cpp
+msgid "Choose voice keyer file..."
+msgstr "ボイスキーヤーのファイルを選択…"
+
+#: src/main.cpp
+msgid "Record new voice keyer file..."
+msgstr "ボイスキーヤー用の音声を録音…"
+
+#: src/main.cpp
+msgid "Monitor transmitted audio"
+msgstr "送信されたオーディオを監視する"
+
+#: src/main.cpp
+msgid "Adjust Monitor Volume..."
+msgstr "モニターの音量を調節する..."
+
+#: src/main.cpp
+msgid "Voice Keyer options"
+msgstr "ボイスキーヤーのオプション"
+
+#: src/main.cpp
+msgid "Measuring..."
+msgstr "測定..."
+
+#: src/main.cpp
+msgid ""
+"Reporting requires a valid callsign and grid square in Tools->Settings. Reporting will be "
+"disabled."
+msgstr "レポートには、ツール->Settings の有効なコールサインとグリッドの正方形が必要です。 レポートは無効になります。"
+
+#: src/main.cpp
+msgid "Microphone permissions must be granted to FreeDV for it to function properly."
+msgstr "マイクロフォンの許可は、そのためにFreeDVに適切に機能させるために付与されなければなりません。"
+
+#: src/main.cpp
+msgid "&Stop Modem"
+msgstr "モデム停止"
+
+#: src/main.cpp src/topFrame.cpp
+msgid "&Start Modem"
+msgstr "モデム開始"
+
+#: src/main.cpp
+msgid "No Sound Cards configured, use Tools->Settings to configure"
+msgstr "サウンドカードの設定は、ツール->Settings を使用して構成しません。"
+
+#: src/main.cpp
+#, c-format
+msgid "Could not find RX input sound device '%s'. Please check settings and try again."
+msgstr "RX入力サウンドデバイス '%s' が見つかりません。設定を確認してもう一度お試しください。"
+
+#: src/main.cpp
+#, c-format
+msgid "Could not find RX output sound device '%s'. Please check settings and try again."
+msgstr "RX出力のサウンドデバイス「%s」が見つかりません。設定を確認し、もう一度お試しください。"
+
+#: src/main.cpp
+#, c-format
+msgid "Could not find TX input sound device '%s'. Please check settings and try again."
+msgstr "TX入力サウンドデバイス '%s' が見つかりません。設定を確認し、もう一度お試しください。"
+
+#: src/main.cpp
+#, c-format
+msgid "Could not find TX output sound device '%s'. Please check settings and try again."
+msgstr "TX出力サウンドデバイス '%s' が見つかりません。設定を確認し、もう一度お試しください。"
+
+#: src/main.cpp
+#, c-format
+msgid "Error encountered while initializing the audio engine: %s."
+msgstr "オーディオエンジンの初期化中に発生したエラー:%s."
+
+#: src/main.cpp
+#, c-format
+msgid ""
+"Your %s device cannot be found and may have been removed from your system. Please reattach "
+"this device, close this message box and retry. If this fails, go to Tools->Settings to check"
+" your settings."
+msgstr ""
+"%s デバイスが見つかりません。システムから削除される場合があります。このデバイスを再添付し、このメッセージ "
+"ボックスを閉じて、再試行してください。この失敗した場合は、ツール->Settings に移動して、設定を確認してください。"
+
+#: src/main.cpp
+msgid "Sound Device Not Found"
+msgstr "サウンドデバイスが見つかりません"
+
+#: src/main.cpp
+#, c-format
+msgid ""
+"Your %s device is set to use a sample rate of %d, which is less than the minimum of %d. "
+"Please go to Tools->Settings to check your settings."
+msgstr ""
+"%s デバイスは %d のサンプルレートを使用するように設定されています。これは %d の最小値よりも小さいです。設定を調べるために、ツール->Settings に移動してください。"
+
+#: src/main.cpp src/voicekeyer.cpp
+msgid "Sample Rate Too Low"
+msgstr "サンプル レート トー 低い"
+
+#: src/main.cpp
+#, c-format
+msgid ""
+"The following microphone/speaker devices are set to a sample rate below the recommended minimum of %d Hz:\n"
+"%s\n"
+"\n"
+"FreeDV will still work, but speech will sound muffled to you or to other stations, depending on which device it is. If your device supports a sample rate higher than 16 kHz, consider enabling it."
+msgstr ""
+"以下のマイクロホン/スピーカーデバイスは、推奨最小限の以下のサンプルレートに設定されます。 %d Hz:\n"
+"%s\n"
+"\n"
+"FreeDV それでも機能しますが、そのデバイスに応じて、音声はあなたまたは他のステーションにマフラードを鳴ります。 お使いのデバイスが16よりも高いサンプルレートをサポートする場合 kHz有効にすることを検討して下さい。"
+
+#: src/main.cpp
+msgid "Low Sample Rate"
+msgstr "低いサンプル率"
+
+#. TRANSLATORS: First %s is a callsign, second %s is a frequency.
+#: src/main.cpp
+#, c-format
+msgid "%s has requested that you QSY to %s kHz."
+msgstr "%s QSY を要求しました %s kHz."
+
+#. TRANSLATORS: First %s is a callsign, second %s is a frequency.
+#: src/main.cpp
+#, c-format
+msgid "%s has requested that you QSY to %s MHz."
+msgstr "%s は、QSY が %s MHz に要求されたことを要求しました。"
+
+#. TRANSLATORS: %s is the QSY request message.
+#: src/main.cpp
+#, c-format
+msgid "%s Would you like to change to that frequency now?"
+msgstr "%s 今、その周波数を変更したいですか?"
+
+#: src/main.cpp
+msgid "Change Frequency"
+msgstr "変更の頻度"
+
+#: src/main.cpp
+#, c-format
+msgid "Error encountered while processing audio: %s"
+msgstr "音声処理中に発生したエラー: %s"
+
+#: src/ongui.cpp
+msgid "Horizon edition by HB9TIH Marco."
+msgstr "Horizon 版の開発：HB9TIH Marco"
+
+#: src/ongui.cpp
+msgid "Questions and suggestions"
+msgstr "ご質問・ご提案"
+
+#: src/ongui.cpp
+msgid "To support Horizon FREEDV, click PayPal next to the UTC clock."
+msgstr "Horizon FREEDV へのご支援は、UTC 時計の隣にある PayPal ボタンからお願いします。"
+
+#: src/ongui.cpp
+msgid ""
+"Based on FreeDV GUI by David Witten KD0EAG and David Rowe VK5DGR. FreeDV GUI is maintained "
+"by Mooneer Salem K6AQ and David Rowe VK5DGR."
+msgstr ""
+"David Witten KD0EAG と David Rowe VK5DGR が開発した FreeDV GUI をベースにしています。FreeDV GUI の保守は Mooneer "
+"Salem K6AQ と David Rowe VK5DGR が担当しています。"
+
+#: src/ongui.cpp
+msgid "Distributed under the GNU General Public License, version 3 (GPLv3)."
+msgstr "GNU 一般公衆利用許諾書 バージョン 3（GPLv3）に基づいて配布されています。"
+
+#: src/ongui.cpp
+msgid "You may redistribute this software under GPLv3. See COPYING. This software comes with no warranty."
+msgstr "GPLv3 の条件に従って再配布できます。詳細は COPYING を参照してください。このソフトウェアは無保証です。"
+
+#: src/ongui.cpp
+#, c-format
+msgid "FreeDV GUI %s | %s"
+msgstr "FreeDV GUI %s | %s"
+
+#: src/ongui.cpp src/topFrame.cpp
+msgid "About Horizon FREEDV"
+msgstr "Horizon FREEDV について"
+
+#: src/ongui.cpp src/topFrame.cpp
+msgid "unk"
+msgstr "パンク"
+
+#: src/ongui.cpp
+msgid "Horizon LOG CAT via "
+msgstr "Horizon LOG CATを経由して "
+
+#: src/ongui.cpp
+msgid ""
+"The radio's model is empty. This is likely due to changes in Hamlib between FreeDV releases."
+" Please click Stop Modem, double-check your CAT settings and push Start Modem again."
+msgstr ""
+"ラジオのモデルは空です。 これは、FreeDV リリース間の Hamlib の変更による可能性があります。 クリックしてください モデムを停止し、CAT の設定をダブル チェックし、 "
+"開始モデムをもう一度押します。"
+
+#. TRANSLATORS: %s is the error message returned by Hamlib.
+#: src/ongui.cpp
+msgid "Hamlib CAT"
+msgstr "Hamlib CAT(ハンブリックキャット)"
+
+#: src/ongui.cpp
+msgid "CAT retrying"
+msgstr "CATの再試行"
+
+#. TRANSLATORS: %s is the error message returned by OmniRig.
+#: src/ongui.cpp
+#, c-format
+msgid "Couldn't connect to Radio with OmniRig: %s"
+msgstr "OmniRig: %s でラジオに接続できません。"
+
+#: src/ongui.cpp
+msgid "Restore Defaults"
+msgstr "デフォルトを復元する"
+
+#: src/ongui.cpp
+msgid "Would you like to restore configuration to defaults?"
+msgstr "設定をデフォルトに復元しますか?"
+
+#: src/ongui.cpp
+msgid "Config file/registry key successfully deleted."
+msgstr "ファイル/レジストリキーを正常に削除します。"
+
+#: src/ongui.cpp
+msgid "Deleting config file/registry key failed."
+msgstr "設定ファイル/レジストリキーの削除が失敗しました。"
+
+#: src/ongui.cpp
+#, c-format
+msgid "Disable auto-save of TX atten for %s"
+msgstr "%s で TX のオートセーブを無効にします。"
+
+#: src/ongui.cpp
+#, c-format
+msgid "Enable auto-save of TX atten for %s"
+msgstr "%s で TX のオートセーブを有効にします。"
+
+#: src/ongui.cpp
+#, c-format
+msgid "Restore TX atten level for %s"
+msgstr "%s の TX のアテン レベルを復元"
+
+#: src/ongui.cpp
+#, c-format
+msgid "Set tune output to minimum (%d dB)"
+msgstr "チューン出力を最小値（%d dB）に設定"
+
+#: src/ongui.cpp
+#, c-format
+msgid "Disable auto-save of tune atten for %s"
+msgstr "%s 用のチューンアテンの自動保存を無効に"
+
+#: src/ongui.cpp
+#, c-format
+msgid "Enable auto-save of tune atten for %s"
+msgstr "%s 用のチューンアテンの自動保存を有効にします。"
+
+#: src/ongui.cpp
+#, c-format
+msgid "Restore tune atten level for %s"
+msgstr "%s のチューン テン レベルを復元"
+
+#: src/ongui.cpp
+msgid "TX Ending"
+msgstr "TX エンドリング"
+
+#: src/ongui.cpp src/topFrame.cpp
+msgid "PTT Lock"
+msgstr "PTT ロック"
+
+#: src/ongui.cpp src/topFrame.cpp
+msgid "TX &Attenuation"
+msgstr "送信減衰"
+
+#: src/ongui.cpp
+msgid "Tune &Attenuation"
+msgstr "チューン・アッテネ (&A)"
+
+#: src/ongui.cpp
+msgid "Switch to Di&gital"
+msgstr "デジタルに切り替え"
+
+#: src/ongui.cpp src/topFrame.cpp
+msgid "Switch to A&nalog"
+msgstr "アナログに切り替え"
+
+#: src/ongui.cpp
+msgid "Audio profiles"
+msgstr "オーディオプロファイル"
+
+#: src/ongui.cpp
+msgid "Stop the modem before changing an audio profile."
+msgstr "オーディオプロファイルを変更する前にモデムを停止します。"
+
+#: src/ongui.cpp
+msgid "Load profile"
+msgstr "ロードプロファイル"
+
+#: src/ongui.cpp
+msgid "Save current profile"
+msgstr "現在のプロファイルを保存"
+
+#: src/ongui.cpp
+msgid "Choose an audio profile action."
+msgstr "オーディオプロファイルアクションを選択します。"
+
+#: src/ongui.cpp
+msgid "Horizon audio profile (*.ini)|*.ini"
+msgstr "ホライゾンオーディオプロファイル(*.ini)|*.ini"
+
+#: src/ongui.cpp
+msgid "The audio profile could not be saved."
+msgstr "音声プロファイルは保存できませんでした。"
+
+#: src/ongui.cpp
+msgid "This file is not a Horizon audio profile."
+msgstr "このファイルはHorizonのオーディオプロファイルではありません。"
+
+#: src/ongui.cpp
+msgid "CAT"
+msgstr "カタカナ"
+
+#: src/ongui.cpp
+msgid "RX input"
+msgstr "RX 入力"
+
+#: src/ongui.cpp
+msgid "Output 1"
+msgstr "出力 1"
+
+#: src/ongui.cpp
+msgid "TX microphone"
+msgstr "TXマイク"
+
+#: src/ongui.cpp
+msgid "Output 2"
+msgstr "出力2"
+
+#: src/ongui.cpp
+msgid "Last CAT error"
+msgstr "最後の CAT エラー"
+
+#: src/ongui.cpp
+msgid "None in this session"
+msgstr "このセッションではどれも"
+
+#: src/ongui.cpp
+msgid "Radio diagnostic copied."
+msgstr "無線診断はコピーしました。"
+
+#: src/ongui.cpp
+#, c-format
+msgid "&Add %s%s to list"
+msgstr "%s%s をリストに追加 (&A)"
+
+#: src/ongui.cpp
+msgid "&Add frequency to list"
+msgstr "リストに周波数を追加する (&A)"
+
+#: src/ongui.cpp
+msgid "&Cut"
+msgstr "カットカット (&C)"
+
+#: src/ongui.cpp
+msgid "C&opy"
+msgstr "コピー (&O)"
+
+#: src/ongui.cpp
+msgid "&Paste"
+msgstr "ペースト (&P)"
+
+#: src/ongui.cpp
+#, c-format
+msgid "&Delete %s%s from list"
+msgstr "リストから %s%s を削除 (&D)"
+
+#: src/ongui.cpp
+msgid "Export FreeDV Configuration"
+msgstr "エクスポート FreeDV 構成"
+
+#: src/ongui.cpp
+msgid "FreeDV configuration files (*.conf)"
+msgstr "FreeDV設定ファイル(*.conf)"
+
+#: src/ongui.cpp
+msgid "Import FreeDV Configuration"
+msgstr "インポート FreeDV 構成"
+
+#: src/ongui.cpp
+msgid "Import Error"
+msgstr "インポートエラー"
+
+#: src/ongui.cpp
+msgid "The selected file does not exist."
+msgstr "選択したファイルが存在しない。"
+
+#: src/ongui.cpp
+msgid "The selected file could not be parsed as a FreeDV configuration."
+msgstr "選択したファイルは、FreeDV 設定として解析できません。"
+
+#: src/ongui.cpp
+msgid "This will load the default FreeDV configuration. Are you sure?"
+msgstr "これはデフォルトのFreeDV設定をロードします。 確かに?"
+
+#: src/ongui.cpp
+msgid "Load Default Configuration"
+msgstr "デフォルト設定をロードする"
+
+#: src/playrec.cpp
+msgid "Loop"
+msgstr "ループ"
+
+#: src/playrec.cpp
+msgid "When checked file will repeat forever"
+msgstr "チェックされたファイルが永遠に繰り返される場合"
+
+#: src/playrec.cpp
+msgid "Start Play File - From Radio..."
+msgstr "再生ファイルを開始する - ラジオから..."
+
+#: src/playrec.cpp
+msgid "Play File - From Radio"
+msgstr "再生ファイル - ラジオから"
+
+#: src/playrec.cpp
+msgid "WAV and RAW files (*.wav;*.raw)"
+msgstr "WAVとRAWファイル(*.wav;*.raw)"
+
+#: src/playrec.cpp src/voicekeyer.cpp
+msgid "Couldn't open sound file"
+msgstr "音ファイルを開くことができませんでした"
+
+#: src/playrec.cpp
+#, c-format
+msgid "Playing raw file %s as radio input (assuming Fs=%d)"
+msgstr "ラジオ入力として未加工ファイル%sを再生する(Fs=%dをassuming)"
+
+#: src/playrec.cpp
+#, c-format
+msgid "Playing file %s as radio input"
+msgstr "ラジオ入力として %s を再生する"
+
+#: src/playrec.cpp
+msgid "Stop Play File - From Radio..."
+msgstr "再生ファイルを停止する - ラジオから..."
+
+#: src/playrec.cpp
+#, c-format
+msgid "Recording file %s from radio and file %s from decoder"
+msgstr "ラジオからファイル%sを記録し、デコーダーからファイル%s"
+
+#: src/playrec.cpp
+#, c-format
+msgid "Recording file %s from radio"
+msgstr "記録ファイル %s ラジオから"
+
+#: src/playrec.cpp
+#, c-format
+msgid "Recording file %s from decoder"
+msgstr "記録ファイル デコダーから%s"
+
+#: src/topFrame.cpp
+msgid "30-second SNR history"
+msgstr "30秒 SNR 履歴"
+
+#: src/topFrame.cpp
+msgid "Large SNR readout"
+msgstr "大きいSNRの読み出し"
+
+#: src/topFrame.cpp
+#, c-format
+msgid "Past 30 s  |  Min %.1f dB  |  Max %.1f dB"
+msgstr "過去30 s | 最少%.1f dB | 最大%.1f dB"
+
+#: src/topFrame.cpp
+msgid "No synchronized SNR samples in the past 30 seconds."
+msgstr "過去30秒のSNRサンプルを同期させない。"
+
+#: src/topFrame.cpp
+#, c-format
+msgid "Min %.0f / Max %.0f dB"
+msgstr "最少%.0f/最高%.0f dB"
+
+#. TRANSLATORS: Read aloud by screen readers in place of the "." in the version number.
+#: src/topFrame.cpp
+msgid " point "
+msgstr " ポイント "
+
+#: src/topFrame.cpp
+msgid "Always keeps FreeDV above other windows"
+msgstr "常に他のウィンドウの上のFreeDVを保ちます"
+
+#: src/topFrame.cpp
+msgid "Keep &On Top"
+msgstr "トップへ戻る (&O)"
+
+#: src/topFrame.cpp
+msgid "E&xit"
+msgstr "終了(&X)"
+
+#: src/topFrame.cpp
+msgid "Exit Program"
+msgstr "終了プログラム"
+
+#: src/topFrame.cpp
+msgid "&File"
+msgstr "ファイル(&F)"
+
+#: src/topFrame.cpp
+msgid "&Edit Settings...\tCTRL-,"
+msgstr "設定を編集... CTRL-, (&E)"
+
+#: src/topFrame.cpp
+msgid "Miscellaneous FreeDV configuration options"
+msgstr "その他のFreeDV設定オプション"
+
+#: src/topFrame.cpp
+msgid "&Edit Settings..."
+msgstr "設定を編集…"
+
+#: src/topFrame.cpp
+msgid "Language"
+msgstr "言語"
+
+#: src/topFrame.cpp
+msgid "Restart Horizon FREEDV to apply the language."
+msgstr "言語を適用するには Horizon FREEDV を再起動してください。"
+
+#: src/topFrame.cpp
+msgid "Horizon FREEDV could not save the language in its installation folder."
+msgstr "インストール先に言語設定を保存できませんでした。"
+
+#: src/topFrame.cpp
+msgid "QRZ Account..."
+msgstr "QRZ アカウント…"
+
+#: src/topFrame.cpp
+msgid "Re-run the FreeDV Setup Wizard"
+msgstr "FreeDVセットアップウィザードを再実行する"
+
+#: src/topFrame.cpp
+msgid "Setup &Wizard..."
+msgstr "セットアップウィザード... (&W)"
+
+#: src/topFrame.cpp
+msgid "&Export Configuration..."
+msgstr "エクスポート構成... (&E)"
+
+#: src/topFrame.cpp
+msgid "Exports the current FreeDV configuration to a file"
+msgstr "現在のFreeDV設定をファイルにエクスポートする"
+
+#: src/topFrame.cpp
+msgid "&Use Configuration..."
+msgstr "コンフィギュレーションを使用する... (&U)"
+
+#: src/topFrame.cpp
+msgid "Loads a FreeDV configuration from a file"
+msgstr "ファイルからFreeDV設定をロードする"
+
+#: src/topFrame.cpp
+msgid "Load &Default Configuration"
+msgstr "デフォルト設定をロードする (&D)"
+
+#: src/topFrame.cpp
+msgid "Resets FreeDV to its default configuration"
+msgstr "FreeDV をデフォルト設定にリセットする"
+
+#: src/topFrame.cpp
+msgid "&Settings"
+msgstr "設定(&S)"
+
+#: src/topFrame.cpp
+msgid "Configures audio filtering"
+msgstr "オーディオフィルタリングの設定"
+
+#: src/topFrame.cpp
+msgid "Filter &Audio..."
+msgstr "フィルター オーディオ... (&A)"
+
+#: src/topFrame.cpp
+msgid "Pipes radio sound input from file"
+msgstr "ラジオの音をファイルから差し込みます"
+
+#: src/topFrame.cpp
+msgid "Start &Play File - From Radio..."
+msgstr "再生ファイルを開始する - ラジオから... (&P)"
+
+#: src/topFrame.cpp
+msgid "Calling frequencies..."
+msgstr "頻度を呼ぶ..."
+
+#: src/topFrame.cpp
+msgid "FreeDV calling frequencies"
+msgstr "FreeDV は周波数を呼び出します"
+
+#: src/topFrame.cpp
+msgid "Band"
+msgstr "バンド"
+
+#: src/topFrame.cpp
+msgid "Frequency (MHz)"
+msgstr "頻度(MHz)"
+
+#: src/topFrame.cpp
+msgid "Fav"
+msgstr "ファヴ"
+
+#: src/topFrame.cpp
+msgid "20 m (most common)"
+msgstr "20m (最も頻繁に)"
+
+#: src/topFrame.cpp
+msgid "Toggle favorite"
+msgstr "お気に入りを切り替える"
+
+#: src/topFrame.cpp
+msgid "Import Horizon LOG settings at startup"
+msgstr "起動時にHorizon LOGの設定をインポート"
+
+#: src/topFrame.cpp
+msgid "The Horizon LOG link is applied the next time Horizon FREEDV opens."
+msgstr "Horizon LOGリンクは、Horizon FREEDVの次回のオープン時間に適用されます。"
+
+#: src/topFrame.cpp
+msgid "Horizon LOG"
+msgstr "ホライゾン LOG"
+
+#: src/topFrame.cpp
+msgid "Check Horizon LOG link..."
+msgstr "Horizon LOGのリンクをチェックする..."
+
+#: src/topFrame.cpp
+msgid "Audio profiles..."
+msgstr "オーディオプロファイル..."
+
+#: src/topFrame.cpp
+msgid "Copy radio diagnostic"
+msgstr "コピー ラジオの診断"
+
+#: src/topFrame.cpp
+msgid "This display preference applies the next time Horizon FREEDV opens."
+msgstr "この表示設定は次回のHorizon FREEDVが開きます。"
+
+#: src/topFrame.cpp
+msgid "&Tools"
+msgstr "ツール(&T)"
+
+#: src/topFrame.cpp
+msgid "&About"
+msgstr "バージョン情報"
+
+#: src/topFrame.cpp
+msgid "Last callsign decoded from the radio signal."
+msgstr "ラジオ信号からデコードされた最後のコールサイン。"
+
+#: src/topFrame.cpp
+msgid "Time in this passage / remaining TX time."
+msgstr "この通過時間/残りのTX時間。"
+
+#: src/topFrame.cpp
+msgid "Donate with PayPal"
+msgstr "PayPal で寄付"
+
+#: src/topFrame.cpp
+msgid ""
+"SNR in dB appears after the modem locks onto a received FreeDV signal. In No sync, use Level"
+" and Waterfall to check radio audio."
+msgstr "dB の SNR は、モデムロックを受け取った FreeDV 信号にすると表示されます。同期せず、レベルとウォーターフォールを使用してラジオオーディオを確認します。"
+
+#: src/topFrame.cpp
+msgid "Classic"
+msgstr "標準"
+
+#: src/topFrame.cpp
+msgid "Alternative"
+msgstr "ソリューション"
+
+#: src/topFrame.cpp
+msgid "30-second graph"
+msgstr "30 秒グラフ"
+
+#: src/topFrame.cpp
+msgid "Large number"
+msgstr "数値を拡大"
+
+#: src/topFrame.cpp
+msgid "SNR display"
+msgstr "SNR 表示"
+
+#: src/topFrame.cpp
+msgid "Slow"
+msgstr "低速"
+
+#: src/topFrame.cpp
+msgid "Smooth but slow SNR estimation"
+msgstr "スムースで遅いSNR推定"
+
+#: src/topFrame.cpp
+msgid "Level"
+msgstr "レベル"
+
+#: src/topFrame.cpp
+msgid ""
+"RX: Peak level of radio audio. TX: Peak level after Mic Gain, before noise reduction and "
+"automatic gain control."
+msgstr "RX: 無線可聴周波のピーク レベル。 TX: 騒音の減少および自動利益制御の前にMicの利益の後のピーク レベル。"
+
+#: src/topFrame.cpp
+msgid "Mic Gain"
+msgstr "マイクゲイン"
+
+#: src/topFrame.cpp
+msgid "Adjusts live microphone gain before audio processing."
+msgstr "オーディオ処理の前にライブマイクゲインを調整します。"
+
+#: src/topFrame.cpp
+msgid "Adjust ALC"
+msgstr "ALC 調整"
+
+#: src/topFrame.cpp
+msgid ""
+"Adjusts audio sent to the radio. Watch the radio's ALC meter during FreeDV transmission and "
+"raise the level until it barely moves."
+msgstr "ラジオに送信されたオーディオを調節します。 FreeDV 伝送中にラジオの ALC メーターを監視し、それをベアリーに移動するまでレベルを上げます。"
+
+#: src/topFrame.cpp
+msgid "Sync"
+msgstr "同期"
+
+#: src/topFrame.cpp
+msgid "C&enter RX"
+msgstr "受信を中央に戻す"
+
+#: src/topFrame.cpp
+msgid "Audio Recording"
+msgstr "録音"
+
+#: src/topFrame.cpp
+msgid "Record"
+msgstr "録音開始"
+
+#: src/topFrame.cpp
+msgid "Records incoming over the air signals as well as anything transmitted."
+msgstr "空気信号だけでなく、送信されたものの上に入ってくるレコード。"
+
+#: src/topFrame.cpp
+msgid "Logging"
+msgstr "交信ログ"
+
+#: src/topFrame.cpp
+msgid "Log QSO"
+msgstr "交信を記録"
+
+#: src/topFrame.cpp
+msgid "Logs most recent QSO."
+msgstr "最近のQSOのログ。"
+
+#: src/topFrame.cpp
+msgid "Stats"
+msgstr "統計"
+
+#: src/topFrame.cpp
+msgid "&Reset"
+msgstr "リセット"
+
+#: src/topFrame.cpp
+msgid "&Clear"
+msgstr "クリア"
+
+#: src/topFrame.cpp
+msgid "Call Sign of transmitting station will appear here"
+msgstr "送信ステーションの呼び出し看板がここに表示されます"
+
+#: src/topFrame.cpp
+msgid "Date/Time"
+msgstr "日付/時刻"
+
+#: src/topFrame.cpp
+msgid "Waterfall contrast range in dB."
+msgstr "dBの滝の対照の範囲。"
+
+#: src/topFrame.cpp
+msgid "Plots"
+msgstr "グラフ"
+
+#: src/topFrame.cpp
+msgid "Show one plot or split the plot area into two views."
+msgstr "1つのプロットを表示するか、または2つのビューにプロット領域を分割します。"
+
+#: src/topFrame.cpp
+msgid "Decrease output by 1.0dB"
+msgstr "1.0dBによる出力の減少"
+
+#: src/topFrame.cpp
+msgid "Decrease output by 0.2dB"
+msgstr "0.2dBによる出力の減少"
+
+#: src/topFrame.cpp
+msgid "Increase output by 0.2dB"
+msgstr "0.2dBによる出力を増加して下さい"
+
+#: src/topFrame.cpp
+msgid "Increase output by 1.0dB"
+msgstr "1.0dBによる出力を増加して下さい"
+
+#: src/topFrame.cpp
+msgid ""
+"Use mouse scroll wheel to adjust up or down\n"
+"Right click for more options"
+msgstr ""
+"スクロール ホイールを使用して、上下に調整します。\n"
+"右クリックして、より多くのオプション"
+
+#: src/topFrame.cpp
+msgid "Speaker &Level"
+msgstr "スピーカー音量"
+
+#: src/topFrame.cpp
+msgid "Back"
+msgstr "バックナンバー"
+
+#: src/topFrame.cpp
+msgid "Return to the previous frequency and radio mode."
+msgstr "以前の周波数とラジオモードに戻ります。"
+
+#: src/topFrame.cpp
+msgid "Control"
+msgstr "操作"
+
+#: src/topFrame.cpp
+msgid "Begin/End receiving data."
+msgstr "データの受信開始/終了。"
+
+#: src/topFrame.cpp
+msgid "Toggle analog/digital operation."
+msgstr "アナログ/デジタル操作をトグル。"
+
+#: src/topFrame.cpp
+msgid "&Tune"
+msgstr "チューン"
+
+#: src/topFrame.cpp
+msgid ""
+"Emits 1500 Hz carrier to enable rig/antenna tuning.\n"
+"Right click for more options"
+msgstr ""
+"メリット 1500 Hz リグ/アンテナのチューニングを有効にするためのキャリア。\n"
+"右クリックして、より多くのオプション"
+
+#: src/topFrame.cpp
+msgid "PTT Hold"
+msgstr "PTT 長押し"
+
+#: src/topFrame.cpp
+msgid "Hold down to transmit. Release to receive."
+msgstr "送信する。受信するリリース。"
+
+#: src/topFrame.cpp
+msgid "Lock transmit. Click again to receive. Right-click for additional options."
+msgstr "送信をロックします。 もう一度クリックして受信します。 追加のオプションを右クリックします。"
+
+#: src/topFrame.cpp
+msgid "Standing wave ratio measured by the radio during TX."
+msgstr "TX中のラジオで測定された電波比を立たせます。"
+
+#: src/topFrame.cpp
+msgid ""
+"RF output during TX. Watts when supported, otherwise the radio's power-meter percentage."
+msgstr "RF は TX で出力されます。 サポートされている場合は、 それ以外の場合は、 無線の電力メーターの割合。"
+
+#: src/topFrame.cpp
+msgid "ALC measured by the radio during TX."
+msgstr "TX中のラジオで測定したALC。"
+
+#: src/topFrame.cpp
+msgid "Radio tools"
+msgstr "無線機ツール"
+
+#: src/topFrame.cpp
+msgid "Equalizers"
+msgstr "イコライザー"
+
+#: src/topFrame.cpp
+msgid "More..."
+msgstr "もっと..."
+
+#: src/topFrame.cpp
+msgid "Set A"
+msgstr "設定 A"
+
+#: src/topFrame.cpp
+msgid "Save the current gains as A, edit the sliders, then switch between A and B."
+msgstr "現在のゲインを A に保存し、スライダーを編集し、A と B の間で切り替えます。"
+
+#: src/topFrame.cpp
+msgid "Bass, mid and treble gain preview. The grey line shows the saved A/B setting."
+msgstr "ベース、ミッド、トレブルゲインプレビュー。 グレーラインは、保存されたA / B設定を示しています。"
+
+#: src/topFrame.cpp
+msgid "Mic EQ"
+msgstr "マイク EQ"
+
+#: src/topFrame.cpp
+msgid "Open the microphone equaliser to adjust frequency and Q."
+msgstr "周波数とQを調整するためにマイクイコライザーを開きます。"
+
+#: src/topFrame.cpp
+msgid "RX EQ"
+msgstr "受信 EQ"
+
+#: src/topFrame.cpp
+msgid "Open the speaker equaliser to adjust frequency and Q."
+msgstr "スピーカーイコライザーを開き、周波数とQを調整します。"
+
+#: src/topFrame.cpp
+msgid "Support Horizon FREEDV by donating to HB9TIH Marco."
+msgstr "HB9TIH Marco への寄付で Horizon FREEDV を支援できます。"
+
+#: src/topFrame.cpp
+msgid "Open PayPal"
+msgstr "PayPal を開く"
+
+#: src/topFrame.cpp
+msgid "Open File, Settings, Tools and About."
+msgstr "ファイル、設定、ツール、概要を開きます。"
+
+#: src/topFrame.cpp
+msgid "About"
+msgstr "バージョン情報"
+
+#: src/topFrame.h
+msgid "FreeDV "
+msgstr "フリーDV "
+
+#: src/util.cpp
+#, c-format
+msgid "Could not open serial port %s."
+msgstr "シリアルポート %s を開くことができません。"
+
+#: src/util.cpp
+msgid "Please ensure that no other applications are accessing the port."
+msgstr "他のアプリケーションがポートにアクセスされていないことを確認してください。"
+
+#: src/util.cpp
+msgid ""
+"Please ensure that you have permission to access the port. Adding yourself to the 'dialout' "
+"group (and logging out/back in) along with reattaching your radio to your PC will typically "
+"ensure this."
+msgstr ""
+"ポートにアクセスする許可を持っていることを確認してください。 "
+"'dialout'グループ(およびログアウト/バックイン)に自分自身を追加し、あなたのPCにあなたのラジオを再添付すると、通常、これを確実にします。"
+
+#: src/util.cpp
+msgid "Please ensure that you have permission to access the port."
+msgstr "港へのアクセス権を必ず確保してください。"
+
+#. TRANSLATORS: %s is the error message returned by the operating system.
+#: src/util.cpp
+#, c-format
+msgid "Couldn't open serial port for PTT output: %s"
+msgstr "PTT の出力のためのシリアル ポートを開けない: %s"
+
+#. TRANSLATORS: %s is the error message returned by the operating system.
+#: src/util.cpp
+#, c-format
+msgid "Couldn't open PTT input port: %s"
+msgstr "PTT の入港を開けない: %s"
+
+#: src/voicekeyer.cpp
+msgid "Select Voice Keyer File"
+msgstr "音声キーパーファイルを選択します。"
+
+#: src/voicekeyer.cpp
+msgid "WAV files (*.wav)"
+msgstr "WAVファイル(*.wav)"
+
+#: src/voicekeyer.cpp
+#, c-format
+msgid "Recording file %s from microphone"
+msgstr "記録ファイル %s マイクから"
+
+#: src/voicekeyer.cpp
+msgid "Sound files (*.wav;*.mp3)"
+msgstr "健全なファイル(*.wav;*.mp3)"
+
+#: src/voicekeyer.cpp
+msgid "MP3 files (*.mp3)"
+msgstr "MP3ファイル(*.mp3)"
+
+#: src/voicekeyer.cpp
+msgid "Stop Voice Keyer recording"
+msgstr "ボイスキーヤーの録音を停止"
+
+#: src/voicekeyer.cpp
+msgid "Stop Voice Keyer"
+msgstr "ボイスキーヤー停止"
+
+#: src/voicekeyer.cpp
+#, c-format
+msgid "Couldn't open: %s"
+msgstr "開くことができません: %s"
+
+#: src/voicekeyer.cpp
+msgid ""
+"The selected voice keyer file does not have a high enough sample rate to guarantee "
+"acceptable audio quality. Please ensure that your file's sample rate is 16 kHz or greater."
+msgstr ""
+"選択されたボイスキーファイルには、可聴周波品質を保証するために十分なサンプルレートはありません。 ファイルのサンプルレートが16kHz以上のものであることを確認してください。"
+
+#: src/voicekeyer.cpp
+msgid ""
+"The selected voice keyer file must only contain a single channel. Please use an audio editor"
+" to convert the file to a mono file."
+msgstr "選択したボイスキーファイルには、単一のチャネルのみが含まれている必要があります。 オーディオエディタを使用して、ファイルを一元ファイルに変換してください。"
+
+#: src/voicekeyer.cpp
+msgid "Too Many Channels"
+msgstr "あまりにも多くのチャネル"
+
+#: src/voicekeyer.cpp
+#, c-format
+msgid "Voice Keyer: Playing file %s to mic input"
+msgstr "音声キーナー: ファイルを %s を mic 入力に再生する"
+
+msgid "Check for updates…"
+msgstr "更新を確認…"
+
+msgid "Check for updates at startup"
+msgstr "起動時に更新を確認する"
+
+msgid "Checking GitHub for Horizon FREEDV updates…"
+msgstr "GitHub で Horizon FREEDV の更新を確認しています…"
+
+msgid "Could not check for updates. Open the Horizon FREEDV releases page?"
+msgstr "更新を確認できませんでした。Horizon FREEDV のリリースページを開きますか？"
+
+msgid "Horizon FREEDV updates"
+msgstr "Horizon FREEDV の更新"
+
+#, c-format
+msgid "No newer Horizon FREEDV release is available. Installed version: %s."
+msgstr "Horizon FREEDV の新しいバージョンはありません。インストール済みのバージョン: %s"
+
+#, c-format
+msgid "Horizon FREEDV %s is available. Installed version: %s."
+msgstr "Horizon FREEDV %s が公開されました。インストール済みのバージョン: %s"
+
+msgid "Download for Windows"
+msgstr "Windows 版をダウンロード"
+
+msgid "View release"
+msgstr "リリースページを開く"
+
+msgid "Later"
+msgstr "後で"
+
+msgid "Connect automatically to Horizon LOG"
+msgstr "Horizon LOG に自動接続する"
+
+msgid "Automatic connection enabled"
+msgstr "自動接続は有効です"
+
+msgid "Automatic connection disabled"
+msgstr "自動接続は無効です"
+
+#, c-format
+msgid "\nHorizon LOG is listening at 127.0.0.1:%d"
+msgstr "\nHorizon LOG は 127.0.0.1:%d で待ち受けています"
+
+msgid "\nClick a station in FreeDV Reporter to fill an empty Radio Desk in Horizon LOG."
+msgstr "\nFreeDV Reporter で局を選ぶと、Horizon LOG の無線画面の空欄にコールサインが入力されます。"
+
+msgid "\nUse the same station callsign in both applications."
+msgstr "\n両方のアプリで自局のコールサインを同じにしてください。"
+
+msgid "\nWaiting for Horizon LOG to open its configured UDP listener."
+msgstr "\nHorizon LOG が設定済みの UDP ポートで待ち受けを開始するのを待っています。"
+
+msgid "\nEnable a WSJT-X local input in Horizon LOG > Configuration > UDP Connections."
+msgstr "\nHorizon LOG の「設定 → UDP 接続」で、ローカル WSJT-X 受信を有効にしてください。"
+
+msgid "Press Enter or choose a preset to tune the radio."
+msgstr "Enter キーを押すか、プリセットを選んで無線機の周波数を変更します。"
+
+msgid "Switch the listening mode without retuning the radio."
+msgstr "無線機の周波数を変えずに、受信音声の方式を切り替えます。"
+
+msgid "Radio monitor ON"
+msgstr "無線モニター ON"
+
+msgid "Radio monitor OFF"
+msgstr "無線モニター OFF"
+
+msgid "Radio monitor unavailable"
+msgstr "無線モニター使用不可"
+
+msgid "Monitor recovery pending"
+msgstr "モニター設定の復元待ち"
+
+msgid "Select a FreeDV mode. In receive, the modem restarts in the selected mode."
+msgstr "FreeDV のモードを選択します。受信中は選んだモードで再起動します。"
+
+msgid "Mode changes are available in receive"
+msgstr "モードの変更は受信中に行えます"
+
+msgid "The modem is stopped. Wait for the radio connection to close, then start the modem."
+msgstr "モデムを停止しました。無線機との接続が終了してから再開してください。"
+
+msgid "Cancel photo"
+msgstr "画像送信を中止"
+
+
+msgid "CAT tune unconfirmed"
+msgstr "CAT同調を確認できません"
+
+
+msgid "CAT tuning"
+msgstr "CAT同調中"
+
+
+msgid "CAT readback"
+msgstr "CAT読み取り確認"
+
+
+msgid "Transmitting photo"
+msgstr "画像送信中"
+
+
+msgid "Previous received photo"
+msgstr "前の受信画像"
+
+
+msgid "Next received photo"
+msgstr "次の受信画像"
+
+
+msgid "Ready to send  |  about %d s"
+msgstr "送信準備完了  |  約%d秒"
+
+
+msgid "Quick text"
+msgstr "定型文"
+
+
+msgid "Edit preset %d..."
+msgstr "定型文%dを編集..."
+
+
+msgid "Enter up to 32 printable ASCII characters."
+msgstr "印字可能なASCII文字を32文字まで入力してください。"
+
+
+msgid "Station profiles..."
+msgstr "無線局プロファイル..."
+
+
+msgid "Station profiles"
+msgstr "無線局プロファイル"
+
+
+msgid "Choose a profile action."
+msgstr "プロファイルの操作を選択してください。"
+
+
+msgid "Save audio and radio profile"
+msgstr "音声と無線機の設定を保存"
+
+
+msgid "Station profile: "
+msgstr "無線局プロファイル："
+
+
+msgid "%llu Hz"
+msgstr "%llu Hz"
+
+msgid "Save ADIF..."
+msgstr "ADIFを保存..."
+
+msgid "Save QSO to ADIF"
+msgstr "交信記録をADIFに保存"
+
+msgid "ADIF files (*.adi)"
+msgstr "ADIFファイル (*.adi)"
+
+msgid "Start the modem to transmit."
+msgstr "送信するにはモデムを起動してください。"
+
+msgid "RX only: enabled in Settings"
+msgstr "受信専用設定が有効"
+
+msgid "RX only: configure TX audio"
+msgstr "受信専用・送信音声を設定"
+
+msgid "PTT waiting for CAT readback"
+msgstr "PTT：CATの応答を待機"
+
+msgid "Stop Tune to use PTT."
+msgstr "PTTを使うにはチューンを停止してください。"
+
+msgid "The QSO could not be saved."
+msgstr "交信記録を保存できませんでした。"
+
+msgid "Review the contact, send it to the log or save as ADIF."
+msgstr "交信内容を確認し、ログへ送信するかADIFとして保存します。"
+
+msgid "Select a station or enter a frequency to log the contact."
+msgstr "交信を記録するには局を選択するか、周波数を入力してください。"
+
+msgid "QRZ updated"
+msgstr "QRZ更新日時"
+
+msgid "Stored QRZ profile"
+msgstr "保存済みのQRZプロフィール"
+
+msgid "Stations heard..."
+msgstr "受信局の履歴..."
+
+msgid "Stations heard"
+msgstr "受信局の履歴"
+
+msgid "No stations have been recorded in the RX log."
+msgstr "受信ログに局が記録されていません。"
+
+msgid "Search callsign, mode, frequency in Hz, date or SNR"
+msgstr "コールサイン、モード、周波数（Hz）、日付、SNRを検索"
+
+msgid "Export filtered CSV..."
+msgstr "絞り込み結果をCSVに保存..."
+
+msgid "CSV files (*.csv)|*.csv"
+msgstr "CSVファイル (*.csv)|*.csv"
+
+msgid "The CSV file could not be saved."
+msgstr "CSVファイルを保存できませんでした。"
+
+msgid "Optional"
+msgstr "任意"
+
+msgid "Send to log"
+msgstr "ログに送信"
+
+msgid "ADIF export available"
+msgstr "ADIF に保存できます"
+
+#, c-format
+msgid "UDP destination: %s:%d"
+msgstr "UDP 送信先: %s:%d"
+
+msgid "UDP not configured. Save ADIF is available."
+msgstr "UDP は未設定です。ADIF に保存できます。"
+
+msgid "DXCC flag"
+msgstr "DXCC の旗"
+
+msgid "MUF opacity"
+msgstr "MUF の不透明度"
+
+msgid "Show observed digital propagation zones for the tuned band. Right-click to show the opacity slider again."
+msgstr "同調中のバンドで観測されたデジタル通信の伝搬エリアを表示します。右クリックで不透明度スライダーを再表示します。"
+
+msgid "Select a band from 160m to 6m to view MUF zones."
+msgstr "MUF ゾーンを表示するには 160m から 6m のバンドを選択してください。"
+
+msgid "Set your locator in Reporting to view MUF zones."
+msgstr "MUF ゾーンを表示するには Reporting で自局のグリッドロケーターを設定してください。"
+
+msgid "Loading HF+ DXView zones..."
+msgstr "HF+ DXView の伝搬エリアを読み込み中…"
+
+msgid "MUF zones"
+msgstr "MUF ゾーン"
+
+msgid "No observed zones"
+msgstr "観測された伝搬エリアなし"
+
+msgid "Observed digital propagation from your locator. Data from HF+ DXView / NG0E."
+msgstr "自局のロケーターを基準としたデジタル通信の伝搬観測。データ提供：HF+ DXView / NG0E。"
+
+msgid "MUF data unavailable."
+msgstr "MUF データを取得できません。"
+
+msgid "HF+ DXView zones have expired."
+msgstr "HF+ DXView の伝搬データの有効期限が切れています。"
+
+msgid "HF+ DXView zones unavailable."
+msgstr "HF+ DXView の伝搬データを取得できません。"
+
+msgid "W: Worked. C: Confirmed. Scroll to see more bands."
+msgstr "W：交信済み。C：確認済み。スクロールで他のバンドを表示できます。"
+
+msgid "Transmit audio"
+msgstr "送信音声"
+
+msgid "Receive audio"
+msgstr "受信音声"
+
+msgid "Show FreeDV spots from PSK Reporter. Right-click to choose 15, 30 or 60 minutes."
+msgstr "PSK Reporter の FreeDV スポットを表示します。右クリックで 15、30、60 分を選択できます。"
+
+#, c-format
+msgid "%d min"
+msgstr "%d 分"
+
+msgid "PSK Reporter unavailable."
+msgstr "PSK Reporter に接続できません。"
+
+msgid "Loading FreeDV spots from PSK Reporter..."
+msgstr "PSK Reporter の FreeDV スポットを読み込み中…"
+
+msgid "No FreeDV spots in this time window."
+msgstr "この時間範囲に FreeDV スポットはありません。"
+
+msgid "RX diagnostics..."
+msgstr "受信診断…"
+
+msgid "RX diagnostics"
+msgstr "受信診断"
+
+msgid "Find callsign\tCtrl+F"
+msgstr "コールサイン検索\tCtrl+F"
+
+msgid "Find callsign"
+msgstr "コールサイン検索"
+
+msgid "Filter by callsign. Press Esc to restore the station list."
+msgstr "コールサインで絞り込みます。Esc キーで元の一覧に戻ります。"
+
+msgid "Favorite station"
+msgstr "お気に入り局"
+
+msgid "Notify when this station transmits on my frequency"
+msgstr "この局が受信中の周波数で送信したら通知"
+
+msgid "Favorite station on air"
+msgstr "お気に入り局が送信中"
+
+msgid "%s is transmitting on %.4f MHz."
+msgstr "%s が %.4f MHz で送信中です。"
+
+msgid "Input silent"
+msgstr "入力が無音"
+
+msgid "Radio input"
+msgstr "無線機からの入力"
+
+msgid "Speaker output"
+msgstr "スピーカー出力"
+
+msgid "Audio input inactive"
+msgstr "音声入力が停止中"
+
+msgid "Audio output inactive"
+msgstr "音声出力が停止中"
+
+msgid "Audio received"
+msgstr "音声入力あり"
+
+msgid "Audio sent to output device"
+msgstr "出力機器に音声を送出中"
+
+msgid "Output stream silent"
+msgstr "出力が無音"
+
+msgid "Audio present, seeking sync"
+msgstr "音声入力あり・同期検出中"
+
+msgid "Seeking sync"
+msgstr "同期検出中"
+
+msgid "Sync active, output silent"
+msgstr "同期中・出力は無音"
+
+msgid "Modem active  |  &Stop"
+msgstr "モデム動作中  |  停止(&S)"
+
+msgid "Available while transmitting."
+msgstr "送信中に測定値を表示します。"
+
+msgid "No CAT meter connection."
+msgstr "CAT 経由でメーターを取得できません。"
+
+msgid "The radio does not provide this measurement via CAT."
+msgstr "この測定値は無線機から CAT 経由で取得できません。"
+
+msgid "No reading returned by CAT."
+msgstr "CAT から測定値の応答がありません。"
+
+msgid "No FreeDV spots for this filter."
+msgstr "この絞り込み条件に該当する FreeDV スポットはありません。"
+
+msgid "PSK Reporter"
+msgstr "PSK Reporter"
+
+msgid "Nearby stations"
+msgstr "近くの局"
+
+msgid "Stop TX"
+msgstr "送信停止"
+
+msgid "Stopping..."
+msgstr "停止中…"
+
+msgid "Clear photo"
+msgstr "画像を消去"
+
+msgid "Stop transmitting and return to RX. Keeps the selected photo."
+msgstr "送信を停止して受信に戻ります。選択中の画像は保持されます。"
+
+msgid "Remove the photo from the selected preset."
+msgstr "選択中のプリセットから画像を削除します。"
+
+msgid "Use Stop TX in the NBeeTV photo panel."
+msgstr "NBeeTV の画像パネルで「送信停止」を押してください。"
+msgid "Could not start the voice modem. Check the installed models and your station ID."
+msgstr "音声モデムを起動できませんでした。インストール済みのモデルと自局の識別情報を確認してください。"
+
+msgid "Modem startup"
+msgstr "モデムの起動"
+
+msgid "Report to HamDV"
+msgstr "HamDV に報告"
+
+msgid "Publish your callsign, locator, frequency, TX status and received stations on the public HamDV map."
+msgstr "コールサイン、グリッドロケーター、周波数、送信状態、受信局を HamDV の公開地図に表示します。"
+
+msgid "Your callsign for HamDV reporting."
+msgstr "HamDV に報告する自局のコールサインです。"
+
+msgid "Open HamDV"
+msgstr "HamDV を開く"
+
+msgid "Open the HamDV website in your browser."
+msgstr "ブラウザーで HamDV のウェブサイトを開きます。"
+
+msgid "Detach map"
+msgstr "地図を別ウィンドウに表示"
+
+msgid "Dock map"
+msgstr "地図を元に戻す"
+
+msgid "Horizon station map"
+msgstr "Horizon 局地図"
+
+msgid "Local station"
+msgstr "自局"
+
+msgid "Show HamDV stations in violet. Pink-violet indicates TX."
+msgstr "HamDV の局を紫色で表示します。赤紫色は送信中です。"
+
+msgid "Only"
+msgstr "のみ"
+
+msgid "Show only NORA and Mondrian stations on the map."
+msgstr "地図に NORA と Mondrian の局だけを表示します。"
+
+msgid "Reporter"
+msgstr "レポーター"
+
+msgid "Show FreeDV Reporter traffic in the table."
+msgstr "一覧に FreeDV Reporter の局を表示します。"
+
+msgid "Show NORA V1 and NORA V2 traffic from HamDV."
+msgstr "HamDV の NORA V1 と NORA V2 の局を表示します。"
+
+msgid "Show Mondrian traffic from HamDV."
+msgstr "HamDV の Mondrian の局を表示します。"
+
+msgid "Mode:"
+msgstr "モード："
+
+msgid "Mode saved for this QSO."
+msgstr "この交信のログに記録するモードです。"
+
+#: src/main.cpp
+msgid "Reporting ON"
+msgstr "レポート送信 ON"
+
+#: src/main.cpp src/topFrame.cpp
+msgid "Reporting OFF"
+msgstr "レポート送信 OFF"
+
+#: src/topFrame.cpp
+msgid "Pause or resume FreeDV Reporter and PSK Reporter without stopping the modem."
+msgstr "モデムを停止せずに FreeDV Reporter と PSK Reporter への送信を一時停止または再開します。"
+
+#: src/gui/dialogs/dlg_options.cpp
+msgid "For RADEV2, NORA V1, NORA V2, Mondrian and PACE V1, CAT tuning selects USB when checked or DATA-U when unchecked, on every band."
+msgstr "RADEV2 / NORA V1 / NORA V2 / Mondrian / PACE V1 の CAT 選局では、すべてのバンドで、チェックありの場合は USB、チェックなしの場合は DATA-U を選択します。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "Bluetooth PTT (PRYME / BP-02)"
+msgstr "Bluetooth PTT（PRYME / BP-02）"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "PRYME PTT-Z or AnyTone BP-02 (automatic detection). Hold to transmit, release to receive."
+msgstr "PRYME PTT-Z または AnyTone BP-02（自動検出）。押している間は送信し、離すと受信します。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "Selected Bluetooth device address. Stop the modem before changing it."
+msgstr "選択した Bluetooth 機器のアドレスです。変更する前にモデムを停止してください。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "Scan..."
+msgstr "スキャン..."
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "Bluetooth PTT"
+msgstr "Bluetooth PTT"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "Scan for and select a Bluetooth PTT button first."
+msgstr "先にスキャンして Bluetooth PTT ボタンを選択してください。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "HorizonBlePtt.exe is missing. Build or install the Bluetooth PTT helper alongside freedv.exe."
+msgstr "HorizonBlePtt.exe が見つかりません。Bluetooth PTT ヘルパーを Horizon FREEDV の実行ファイルと同じ場所に配置してください。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "Could not start HorizonBlePtt.exe. Check the installation."
+msgstr "HorizonBlePtt.exe を起動できません。インストールを確認してください。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "Searching for BLE buttons. Switch the button on and press it briefly."
+msgstr "BLE ボタンを検索しています。電源を入れ、ボタンを短く押してください。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "No compatible advertising button found. Enable Windows Bluetooth, wake the PTT button and try again."
+msgstr "対応するボタンが見つかりません。Windows の Bluetooth を有効にし、PTT ボタンを起動してから再試行してください。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "Bluetooth scan failed or timed out. Check Windows Bluetooth and try again."
+msgstr "Bluetooth のスキャンに失敗したか、タイムアウトしました。Windows の Bluetooth を確認してから再試行してください。"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "BLE PTT: check settings / installation"
+msgstr "BLE PTT 設定とインストールを確認"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "BLE PTT: connecting"
+msgstr "BLE PTT 接続中"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "BLE PTT: reconnecting"
+msgstr "BLE PTT 再接続中"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "BLE PTT: helper unavailable"
+msgstr "BLE PTT ヘルパーを利用できません"
+
+#: src/ongui.cpp src/gui/dialogs/dlg_options.cpp
+msgid "BLE PTT: connected"
+msgstr "BLE PTT 接続済み"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "HamDV globe"
+msgstr "HamDV 地球儀"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Open Pieter N4IP's live HamDV globe."
+msgstr "Pieter N4IP のライブ HamDV 地球儀を開きます。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "HamDV globe by Pieter Ibelings (N4IP)"
+msgstr "HamDV 地球儀 — Pieter Ibelings (N4IP)"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Open the full page"
+msgstr "ウェブページ全体を開く"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Dock globe"
+msgstr "地球儀を元に戻す"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Detach globe"
+msgstr "地球儀を別のウィンドウに表示"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Close globe"
+msgstr "地球儀を閉じる"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Loading HamDV globe..."
+msgstr "HamDV 地球儀を読み込み中…"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "The HamDV globe is unavailable. Open the full page in your browser."
+msgstr "HamDV 地球儀を表示できません。ブラウザーでウェブページ全体を開いてください。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Show PACE V1 and Escher traffic from HamDV."
+msgstr "HamDV の PACE V1 と Escher の通信を表示します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Show only HamDV stations on the map."
+msgstr "地図に HamDV の局だけを表示します。"
+
+#: src/gui/dialogs/freedv_reporter.cpp
+msgid "Publish your callsign, locator, frequency, TX status and received stations on the public HamDV map. Requires Enable Reporting."
+msgstr "コールサイン、ロケーター、周波数、送信状態、受信局を公開 HamDV 地図に送信します。レポート機能を有効にしてください。"
+
+msgid "Reporter tuning requires connected CAT, frequency control and RX."
+msgstr "Reporter の同調には、CAT の接続、周波数変更の許可、受信状態が必要です。"
+
+msgid "Escher requires CAT-confirmed FM at or above 25 MHz."
+msgstr "Escher を使用するには、CAT で確認された 25 MHz 以上の FM が必要です。"
+
+msgid "Reporter tuning cancelled. Check the CAT connection and RX state."
+msgstr "Reporter の同調を中止しました。CAT の接続と受信状態を確認してください。"

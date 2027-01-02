@@ -1,0 +1,4 @@
+Escher v1 by Pieter Ibelings (N4IP)
+https://github.com/ibelinp/escher-vocoder
+Upstream commit 8447f0a39e3bdabca597f358723f44ac9f36a836
+Code and weights under MIT. Horizon changes escher.c to use its UTF-8 model loader.

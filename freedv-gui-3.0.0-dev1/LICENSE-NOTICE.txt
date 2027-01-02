@@ -1,0 +1,23 @@
+Horizon FREEDV v8.0.7
+Horizon edition by Marco HB9TIH
+
+Horizon FREEDV v8.0.7, as distributed with the linked NBeeTV library, is
+distributed under the GNU General Public License, version 3 (GPLv3).
+See COPYING for your rights and obligations and the warranty disclaimer.
+
+The FreeDV GUI code in this combined release is distributed under GPLv3.
+For the FreeDV GUI code originally distributed under LGPL 2.1, this copy
+uses the option in section 3 of that license. The original FreeDV GUI
+license reference is preserved in Licences/FreeDV-GUI-LGPL-2.1.txt.
+Component-specific copyright and license notices are kept in Licences/
+and in the corresponding source archive.
+
+The release's corresponding source archive is Horizon-FREEDV-8.0.7-Sources.zip.
+It includes the build and installer instructions.
+
+NBeeTV 0.8.5
+Copyright (C) 2026 Lee (BX4ACP) and NBeeTV contributors
+See NBeeTV.txt for upstream sources, model credits and integration changes.
+
+Bluetooth PTT contribution by Manfred (DJ5BM), adapted for Horizon FREEDV.
+See Bluetooth-PTT.txt and Licences/ for the component notices.

@@ -1,0 +1,154 @@
+--- a/voice/src/rade_glue.h
++++ b/voice/src/rade_glue.h
+@@ -29,6 +29,7 @@
+ nbtv_rade_tx *nbtv_rade_tx_open(int version);
+ void nbtv_rade_tx_close(nbtv_rade_tx *tx);
+ void nbtv_rade_tx_reset(nbtv_rade_tx *tx);
++void nbtv_rade_tx_set_aux(nbtv_rade_tx *tx, float (*source)(void*), void* context);
+ /* 一次呼叫最多寫出幾個複數（iq 要有兩倍這麼多個 float）。 */
+ int nbtv_rade_tx_max_samples(const nbtv_rade_tx *tx);
+ /* 一個語音幀。湊滿一段時把訊號寫到 iq，回傳複數的個數；還沒湊滿回傳 0。
+@@ -43,6 +44,7 @@
+ nbtv_rade_rx *nbtv_rade_rx_open(int version);
+ void nbtv_rade_rx_close(nbtv_rade_rx *rx);
+ void nbtv_rade_rx_reset(nbtv_rade_rx *rx);
++void nbtv_rade_rx_set_aux(nbtv_rade_rx *rx, void (*sink)(void*, float, int), void* context);
+ /* 下一次 nbtv_rade_rx_push 要給幾個複數（每次不一定一樣：接收端靠它跟著對方的時脈），以及最多會要幾個。 */
+ int nbtv_rade_rx_need(nbtv_rade_rx *rx);
+ int nbtv_rade_rx_max_need(const nbtv_rade_rx *rx);
+--- a/voice/src/rade_glue.c
++++ b/voice/src/rade_glue.c
+@@ -50,6 +50,8 @@
+ struct nbtv_rade_tx {
+     struct rade *rade;
+     LPCNetEncState *encoder;
++    float (*aux_source)(void*);
++    void* aux_context;
+     int arch;
+     int frames_per_step; /* 幾個語音幀湊成一段 */
+     int step_samples;    /* 一段訊號有幾個複數 */
+@@ -109,6 +111,17 @@
+     tx->frames = 0;
+ }
+ 
++void nbtv_rade_tx_set_aux(nbtv_rade_tx *tx, float (*source)(void*), void* context) {
++    if (!tx || !is_v2(tx->rade)) return;
++    tx->aux_source = source;
++    tx->aux_context = context;
++}
++
++static int encode_step(nbtv_rade_tx *tx, float *iq) {
++    if (tx->aux_source) rade_tx_set_data_symbol(tx->rade, tx->aux_source(tx->aux_context));
++    return copy_signal(tx->signal, rade_tx(tx->rade, tx->signal, tx->features), iq);
++}
++
+ int nbtv_rade_tx_max_samples(const nbtv_rade_tx *tx) { return tx != NULL ? tx->step_samples + tx->end_samples : 0; }
+ 
+ int nbtv_rade_tx_speech(nbtv_rade_tx *tx, const float *speech, float *iq, int *accumulated_peak) {
+@@ -130,7 +143,7 @@
+     lpcnet_compute_single_frame_features(tx->encoder, pcm, &tx->features[tx->frames * FEATURE_SIZE], tx->arch);
+     if (++tx->frames < tx->frames_per_step) return 0;
+     tx->frames = 0;
+-    return copy_signal(tx->signal, rade_tx(tx->rade, tx->signal, tx->features), iq);
++    return encode_step(tx, iq);
+ }
+ 
+ int nbtv_rade_tx_finish(nbtv_rade_tx *tx, float *iq) {
+@@ -138,7 +151,7 @@
+     if (tx->frames > 0) {
+         memset(&tx->features[tx->frames * FEATURE_SIZE], 0, (size_t)(tx->frames_per_step - tx->frames) * FEATURE_SIZE * sizeof(float));
+         tx->frames = 0;
+-        count += copy_signal(tx->signal, rade_tx(tx->rade, tx->signal, tx->features), iq);
++        count += encode_step(tx, iq);
+     }
+     count += copy_signal(tx->signal, rade_tx_eoo(tx->rade, tx->signal), iq + 2 * count);
+     return count;
+@@ -149,6 +162,8 @@
+ struct nbtv_rade_rx {
+     struct rade *rade;
+     FARGANState synth;
++    void (*aux_sink)(void*, float, int);
++    void* aux_context;
+     int max_need;
+     int max_frames; /* 一次最多解出幾個語音幀 */
+     int warm;       /* 暖機已經收了幾幀；滿 WARMUP_FRAMES 之後才合成 */
+@@ -248,6 +263,12 @@
+     rx->sync_start_odd = state->frame_sync_odd;
+ }
+ 
++void nbtv_rade_rx_set_aux(nbtv_rade_rx *rx, void (*sink)(void*, float, int), void* context) {
++    if (!rx || !is_v2(rx->rade)) return;
++    rx->aux_sink = sink;
++    rx->aux_context = context;
++}
++
+ int nbtv_rade_rx_push(nbtv_rade_rx *rx, const float *iq, float *speech, int *ended) {
+     const int need = rade_nin(rx->rade);
+     for (int i = 0; i < need; i++) {
+@@ -259,6 +280,8 @@
+     const int was_synced = v2 && rx->rade->rx_v2.state == RADE_RX_V2_SYNC;
+     const int values = rade_rx(rx->rade, rx->features, &has_end, rx->end_data, rx->signal);
+     if (v2) check_v2_frame_alignment(rx, was_synced);
++    if (rx->aux_sink && (has_end || values > 0))
++        rx->aux_sink(rx->aux_context, has_end ? 0.0f : rade_rx_get_data_symbol(rx->rade), has_end);
+     if (ended != NULL && has_end) *ended = 1;
+     int written = 0;
+     for (int frame = 0; frame < values / FEATURE_SIZE; frame++) {
+--- a/voice/include/nbtv/voice.h
++++ b/voice/include/nbtv/voice.h
+@@ -52,6 +52,7 @@
+ void nbtv_voice_tx_destroy(nbtv_voice_tx *tx);
+ /* 回到剛建立的狀態（下一次發射開始之前）：還沒取走的訊號也丟掉。 */
+ void nbtv_voice_tx_reset(nbtv_voice_tx *tx);
++void nbtv_voice_tx_set_aux(nbtv_voice_tx *tx, float (*source)(void*), void* context);
+ /* 推入語音（48 kHz）。每湊滿一段（V2 是 40 ms，V1 是 120 ms）就多出一段訊號可以取。 */
+ void nbtv_voice_tx_push(nbtv_voice_tx *tx, const float *speech, int count);
+ /* 影片音軌用這個入口推入 48 kHz 單聲道浮點取樣，可保留超出 ±1 的峰值。
+@@ -78,6 +79,7 @@
+ void nbtv_voice_rx_destroy(nbtv_voice_rx *rx);
+ /* 回到剛建立的狀態（重新開始接收時）：還沒取走的語音也丟掉。 */
+ void nbtv_voice_rx_reset(nbtv_voice_rx *rx);
++void nbtv_voice_rx_set_aux(nbtv_voice_rx *rx, void (*sink)(void*, float, int), void* context);
+ /*
+  * 推入收到的訊號：count 個複數（iq 有 2 × count 個 float），8 kHz、中心 1500 Hz。大小不拘（裡面會自己調整）。
+  * V1 的接收端自己找得到大約 ±50 Hz 以內的頻偏（SSB 兩邊的頻率差一點也收得到；再多它就同步不了）。
+--- a/voice/src/voice.cpp
++++ b/voice/src/voice.cpp
+@@ -90,6 +90,10 @@
+     delete tx;
+ }
+ 
++void nbtv_voice_tx_set_aux(nbtv_voice_tx* tx, float (*source)(void*), void* context) {
++    if (tx) nbtv_rade_tx_set_aux(tx->codec, source, context);
++}
++
+ void nbtv_voice_tx_reset(nbtv_voice_tx* tx) {
+     if (tx == nullptr) return;
+     nbtv_rade_tx_reset(tx->codec);
+@@ -186,6 +190,10 @@
+     if (rx == nullptr) return;
+     nbtv_rade_rx_close(rx->codec);
+     delete rx;
++}
++
++void nbtv_voice_rx_set_aux(nbtv_voice_rx* rx, void (*sink)(void*, float, int), void* context) {
++    if (rx) nbtv_rade_rx_set_aux(rx->codec, sink, context);
+ }
+ 
+ void nbtv_voice_rx_reset(nbtv_voice_rx* rx) {
+@@ -247,6 +255,7 @@
+ nbtv_voice_tx* nbtv_voice_tx_create(int) { return nullptr; }
+ void nbtv_voice_tx_destroy(nbtv_voice_tx*) {}
+ void nbtv_voice_tx_reset(nbtv_voice_tx*) {}
++void nbtv_voice_tx_set_aux(nbtv_voice_tx*, float (*)(void*), void*) {}
+ void nbtv_voice_tx_push(nbtv_voice_tx*, const float*, int) {}
+ void nbtv_voice_tx_push_movie(nbtv_voice_tx*, const float*, int) {}
+ float nbtv_voice_tx_take_movie_peak(nbtv_voice_tx*) { return 0.0f; }
+@@ -257,6 +266,7 @@
+ nbtv_voice_rx* nbtv_voice_rx_create(int) { return nullptr; }
+ void nbtv_voice_rx_destroy(nbtv_voice_rx*) {}
+ void nbtv_voice_rx_reset(nbtv_voice_rx*) {}
++void nbtv_voice_rx_set_aux(nbtv_voice_rx*, void (*)(void*, float, int), void*) {}
+ void nbtv_voice_rx_push(nbtv_voice_rx*, const float*, int) {}
+ int nbtv_voice_rx_available(const nbtv_voice_rx*) { return 0; }
+ int nbtv_voice_rx_read(nbtv_voice_rx*, float*, int) { return 0; }

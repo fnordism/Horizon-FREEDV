@@ -1,0 +1,7 @@
+NORA V2 in Horizon FREEDV v8.0.1
+Pieter Ibelings, N4IP
+https://github.com/ibelinp/nora-vocoder/commit/7b4b3d1b586c09af5b8a7cbb3471dc47038e32d9
+
+The NORA V2 receiver and transmitter source updates are in rx.inc and nora2.c.
+Horizon retains its Windows-aware file opening helper for the existing weights.
+See nora2/LICENSE for the MIT terms.
